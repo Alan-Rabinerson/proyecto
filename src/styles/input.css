@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+@font-face {
+    font-family: Google Sans;
+    src: url(../../public/assets/fonts/Google_Sans/GoogleSans-VariableFont_GRAD,opsz,wght.ttf);
+}
+
+@font-face {
+    font-family: Roboto;
+    src: url(../../public/assets/fonts/Roboto/Roboto-VariableFont_wdth,wght.ttf);
+}
+
+@theme {
+    --font-title: 'Google Sans', sans-serif;
+    --font-body: 'Roboto', sans-serif;
+    
+    --color-primary: #FE6B01;
+    --color-secondary: #76777B;
+    --color-accent: #f0f0f0;
+    --color-background: #FFFFFF;
+}
+
+@layer components {
+    
+}
