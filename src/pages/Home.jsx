@@ -1,46 +1,97 @@
 export default function Home() {
   return (
-    <section className="py-8 bg-gray-50">
-      <div className="mx-auto max-w-5xl px-4 grid md:grid-cols-3 gap-6 items-start">
-        <div className="md:col-span-2">
-          <h2 className="text-2xl font-bold">Primera FEB — Portal renovado</h2>
-          <p className="text-gray-600 mt-2">Centralizamos noticias, calendario, resultados y fichas de partido en una experiencia rápida y accesible para aficionados y clubes.</p>
-          <div className="mt-4 flex gap-3">
-            <a className="bg-blue-700 text-white px-4 py-2 rounded" href="/about">Leer proyecto</a>
-            <a className="border px-4 py-2 rounded text-gray-700" href="/planificacion">Ver planificación</a>
+    <main>
+      <section className=" relative text-primary bg-accent">
+        <div className="mx-auto max-w-5xl px-4 py-16 flex flex-col md:flex-row items-center gap-8">
+          <div className="md:w-1/2">
+            <p className="uppercase text-sm mb-2">El Partido de la Jornada</p>
+            <div className="bg-white/10 rounded-lg p-6 flex items-center gap-6">
+              <div className="text-center">
+                <div className="text-6xl font-extrabold hero-score">85</div>
+                <div className="text-sm ">Equipo Local</div>
+              </div>
+              <div className="text-2xl font-semibold text-blue-100/70">-</div>
+              <div className="text-center">
+                <div className="text-6xl font-extrabold hero-score">83</div>
+                <div className="text-sm ">Visitante</div>
+              </div>
+            </div>
+
+            <div className="mt-4">
+              <a style={{backgroundColor: 'var(--color-primary)'}} className="inline-block text-white px-5 py-3 rounded font-semibold shadow" href="#">Seguir en directo</a>
+            </div>
           </div>
 
-          <div className="mt-6 grid gap-4">
-            <h3 className="text-xl font-semibold">Noticias recientes</h3>
-            <article className="card">
-              <h4 className="font-semibold">Comunicado oficial — Apertura de temporada</h4>
-              <p className="text-gray-500">Resumen breve de la noticia para captar atención. <a href="#" className="text-blue-600">Leer más</a></p>
-            </article>
-            <article className="card">
-              <h4 className="font-semibold">Resultados jornada 1</h4>
-              <p className="text-gray-500">Resultados y actas destacadas. <a href="#" className="text-blue-600">Leer más</a></p>
-            </article>
+          <div className="md:w-1/2">
+            <div className="bg-white/8 rounded-lg p-4">
+              <h4 className="text-white font-semibold">Widget de Resultados y Calendario</h4>
+              <div className="mt-3 grid grid-cols-3 gap-3">
+                <div className="card-widget bg-white/10 p-3 rounded">
+                  <div className="text-sm text-blue-100">Equipo A</div>
+                  <div className="font-bold text-lg">78-75</div>
+                </div>
+                <div className="card-widget bg-white/10 p-3 rounded">
+                  <div className="text-sm text-blue-100">Equipo B</div>
+                  <div className="font-bold text-lg">78-75</div>
+                </div>
+                <div className="card-widget bg-white/10 p-3 rounded">
+                  <div className="text-sm text-blue-100">EN VIVO</div>
+                  <div className="font-bold text-lg">—</div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
+      </section>
 
-        <aside className="md:col-span-1 flex flex-col gap-4">
-          <div className="card">
-            <h4 className="font-semibold">Próximo partido</h4>
-            <p className="text-gray-500">Dom, 18:00 — Club A vs Club B</p>
-            <a className="mt-2 inline-block border px-3 py-1 rounded text-gray-700" href="#">Ver ficha</a>
+      <section className="py-10 bg-gray-50">
+        <div className="mx-auto max-w-5xl px-4">
+          <h3 className="text-2xl font-bold mb-6">Sección de Noticias y Actualidad</h3>
+          <div className="grid md:grid-cols-3 gap-6">
+            <article className="angled-card relative overflow-hidden rounded-lg">
+              <div className="p-6 bg-white/90 text-gray-900">
+                <h4 className="font-semibold">Nsea Estrella impulsa al Liderato</h4>
+                <p className="text-sm text-gray-600 mt-2">Breve entradilla de la noticia para captar la atención del lector.</p>
+              </div>
+            </article>
+
+            <article className="angled-card relative overflow-hidden rounded-lg">
+              <div className="p-6 bg-white/90 text-gray-900">
+                <h4 className="font-semibold">Fichaje Bomba: Pelc firma con los Lobos</h4>
+                <p className="text-sm text-gray-600 mt-2">Detalles del fichaje y reacciones.</p>
+              </div>
+            </article>
+
+            <article className="angled-card relative overflow-hidden rounded-lg">
+              <div className="p-6 bg-white/90 text-gray-900">
+                <h4 className="font-semibold">Fichaje Bámica: Pólis firma con los Lotres</h4>
+                <p className="text-sm text-gray-600 mt-2">Resumen breve y enlaces a la ficha.</p>
+              </div>
+            </article>
           </div>
 
-          <div className="card">
-            <h4 className="font-semibold">Clasificación</h4>
-            <p className="text-gray-500">Equipo A • 1º — Equipo B • 2º</p>
+          <div className="mt-8">
+            <h4 className="text-lg font-semibold mb-4">Bloque de Datos: "Líderes de Liga"</h4>
+            <div className="flex gap-4">
+              <div className="card p-4 text-center">
+                <img src="/assets/Primera_FEB.png" alt="avatar" className="h-12 w-12 mx-auto rounded-full" />
+                <p className="font-semibold mt-2">Val Arañón</p>
+                <p className="text-sm text-gray-500">Puntos</p>
+              </div>
+              <div className="card p-4 text-center">
+                <img src="/assets/Primera_FEB.png" alt="avatar" className="h-12 w-12 mx-auto rounded-full" />
+                <p className="font-semibold mt-2">Puntíos</p>
+                <p className="text-sm text-gray-500">Asistencias</p>
+              </div>
+              <div className="card p-4 text-center">
+                <img src="/assets/Primera_FEB.png" alt="avatar" className="h-12 w-12 mx-auto rounded-full" />
+                <p className="font-semibold mt-2">Redientes</p>
+                <p className="text-sm text-gray-500">Rebotes</p>
+              </div>
+            </div>
           </div>
-
-          <div className="card">
-            <h4 className="font-semibold">Calendario</h4>
-            <p className="text-gray-500">Próximas fechas y eventos.</p>
-          </div>
-        </aside>
-      </div>
-    </section>
+        </div>
+      </section>
+    </main>
   )
 }

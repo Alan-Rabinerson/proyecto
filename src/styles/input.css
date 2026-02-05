@@ -1,25 +1,66 @@
 @import "tailwindcss";
 
 @font-face {
-    font-family: Google Sans;
-    src: url(../../public/assets/fonts/Google_Sans/GoogleSans-VariableFont_GRAD,opsz,wght.ttf);
+  font-family: Google Sans;
+  src: url(../../public/assets/fonts/Google_Sans/GoogleSans-VariableFont_GRAD,opsz,wght.ttf);
 }
 
 @font-face {
-    font-family: Roboto;
-    src: url(../../public/assets/fonts/Roboto/Roboto-VariableFont_wdth,wght.ttf);
+  font-family: Roboto;
+  src: url(../../public/assets/fonts/Roboto/Roboto-VariableFont_wdth,wght.ttf);
 }
 
 @theme {
-    --font-title: 'Google Sans', sans-serif;
-    --font-body: 'Roboto', sans-serif;
-    
-    --color-primary: #FE6B01;
-    --color-secondary: #76777B;
-    --color-accent: #f0f0f0;
-    --color-background: #FFFFFF;
+  --font-title: "Google Sans", sans-serif;
+  --font-body: "Roboto", sans-serif;
+
+  --color-primary: #fe6b01;
+  --color-secondary: #76777b;
+  --color-accent: #f0f0f0;
+  --color-background: #ffffff;
 }
 
 @layer components {
-    
+  .card {
+    background: white;
+    border-radius: 0.5rem;
+    padding: 1rem;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+  }
+
+  .card-widget {
+    background: transparent;
+    color: var(--color-primary);
+  }
+
+  .hero {
+    background: linear-gradient(
+      180deg,
+      rgba(8, 32, 52, 0.85),
+      rgba(10, 24, 40, 0.6)
+    );
+    background-blend-mode: multiply;
+    /* subtle textured background fallback */
+    background-image: url("/assets/Primera_FEB.png");
+    background-size: contain;
+    background-position: right center;
+  }
+
+  .hero-score {
+    color: white;
+    text-shadow: 0 2px 8px rgba(2, 6, 23, 0.6);
+  }
+
+  .angled-card {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.95),
+      rgba(250, 250, 250, 0.95)
+    );
+    transform: skewY(-2deg);
+  }
+
+  .angled-card > * {
+    transform: skewY(2deg);
+  }
 }
