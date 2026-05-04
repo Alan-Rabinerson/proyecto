@@ -33,7 +33,7 @@ export default function Navbar() {
           </ul>
 
           <button className="nav-cta" aria-label="Buscar">
-            <img src="/assets/icons/search-icon.png" alt="" className="nav-cta-icon"/>
+            <img src="/assets/icons/search-icon.svg" alt="" className="nav-cta-icon"/>
             Buscar
           </button>
 

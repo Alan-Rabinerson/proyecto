@@ -367,7 +367,7 @@
   --feb-light: #f0f0f0;
   --feb-white: #ffffff;
   --feb-orange-dark: #d4760a;
-  --feb-orange-light: rgba(248, 139, 1, 0.10);
+  --feb-orange-light: rgba(248, 139, 1, 0.1);
   --feb-card-bg: #ffffff;
   --feb-border: #00000014;
   --feb-bg: #f5f6f8;
@@ -413,9 +413,25 @@
   }
   body {
     font-family: "Source Sans 3", sans-serif;
+    min-height: 100vh;
     overflow-x: hidden;
     background-color: var(--color-white);
-    color: var(--feb-dark);
+    color: var(--color-feb-dark);
+  }
+  #root {
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+  }
+  .app-root {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+  footer {
+    position: relative;
+    z-index: 10;
+    margin-top: auto;
   }
   section {
     padding-block: calc(var(--spacing) * 20);
@@ -577,6 +593,8 @@
     background: var(--feb-orange-dark);
   }
   .main-content {
+    flex: 1;
+    background-color: #fffffff7;
     padding-top: calc(var(--spacing) * 16);
   }
   .hero {
@@ -598,7 +616,7 @@
     right: 200px;
     width: 600px;
     height: 600px;
-    background: radial-gradient(circle, rgba(248, 139, 1, 0.12) 0%, transparent 70%);
+    background: radial-gradient( circle, rgba(248, 139, 1, 0.12) 0%, transparent 70% );
   }
   .hero-grid-lines {
     position: absolute;
@@ -767,7 +785,7 @@
   }
   .live-card:hover {
     border-color: rgba(248, 139, 1, 0.35);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.10);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
     --tw-translate-y: -1px;
     translate: var(--tw-translate-x) var(--tw-translate-y);
   }
@@ -913,7 +931,7 @@
     color: var(--feb-dark);
   }
   .section-title::after {
-    content: '';
+    content: "";
     margin-top: calc(var(--spacing) * 2.5);
     display: block;
     height: calc(var(--spacing) * 0.75);
@@ -1129,7 +1147,7 @@
   }
   .partido-card:hover {
     border-color: rgba(248, 139, 1, 0.3);
-    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.10);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.1);
     --tw-translate-y: calc(var(--spacing) * -0.5);
     translate: var(--tw-translate-x) var(--tw-translate-y);
   }
@@ -1331,7 +1349,7 @@
   }
   .noticia-featured:hover {
     border-color: rgba(248, 139, 1, 0.3);
-    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.10);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.1);
   }
   .noticia-img {
     position: relative;
@@ -1523,7 +1541,7 @@
   }
   .equipo-card:hover {
     border-color: rgba(248, 139, 1, 0.35);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.10);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
     --tw-translate-y: calc(var(--spacing) * -0.75);
     translate: var(--tw-translate-x) var(--tw-translate-y);
   }
@@ -1770,7 +1788,7 @@
     top: 64px;
     background: rgba(255, 255, 255, 0.99);
     border-bottom: 1px solid var(--feb-border);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.10);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
     max-height: 0;
     transition: max-height 0.3s ease, padding 0.3s ease;
     padding: 0 24px;

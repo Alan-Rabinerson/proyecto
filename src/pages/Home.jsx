@@ -384,74 +384,18 @@ export default function PrimeraFebDemo() {
             <a href="#" className="see-all">Todos los equipos</a>
           </div>
           <div className="equipos-scroll">
-            <a href="#" className="equipo-card">
-              <div className="equipo-shield shield-cor">COR</div>
-              <span className="equipo-name">Leyma Coruña</span>
-            </a>
-            <a href="#" className="equipo-card">
-              <div className="equipo-shield shield-obr">OBR</div>
-              <span className="equipo-name">Monbus Obradoiro</span>
-            </a>
-            <a href="#" className="equipo-card">
-              <div className="equipo-shield shield-pal">PAL</div>
-              <span className="equipo-name">S. Agropal Palencia</span>
-            </a>
-            <a href="#" className="equipo-card">
-              <div className="equipo-shield shield-est">EST</div>
-              <span className="equipo-name">Movistar Estudiantes</span>
-            </a>
-            <a href="#" className="equipo-card">
-              <div className="equipo-shield shield-gip">GIP</div>
-              <span className="equipo-name">Inveready Gipuzkoa</span>
-            </a>
-            <a href="#" className="equipo-card">
-              <div className="equipo-shield shield-ovi">OVI</div>
-              <span className="equipo-name">Alimerka Oviedo</span>
-            </a>
-            <a href="#" className="equipo-card">
-              <div className="equipo-shield shield-fue">FUE</div>
-              <span className="equipo-name">Flexicar Fuenlabrada</span>
-            </a>
-            <a href="#" className="equipo-card">
-              <div className="equipo-shield shield-men">MEN</div>
-              <span className="equipo-name">Hestia Menorca</span>
-            </a>
-            <a href="#" className="equipo-card">
-              <div className="equipo-shield shield-ali">ALI</div>
-              <span className="equipo-name">HLA Alicante</span>
-            </a>
-            <a href="#" className="equipo-card">
-              <div className="equipo-shield shield-zam">ZAM</div>
-              <span className="equipo-name">Caja Rural Zamora</span>
-            </a>
-            <a href="#" className="equipo-card">
-              <div className="equipo-shield shield-can">CAN</div>
-              <span className="equipo-name">G. Alega Cantabria</span>
-            </a>
-            <a href="#" className="equipo-card">
-              <div className="equipo-shield shield-our">OUR</div>
-              <span className="equipo-name">Cloud.Gal Ourense</span>
-            </a>
-            <a href="#" className="equipo-card">
-              <div className="equipo-shield shield-mal">MAL</div>
-              <span className="equipo-name">Fibwi Mallorca</span>
-            </a>
-            <a href="#" className="equipo-card">
-              <div className="equipo-shield shield-car">CAR</div>
-              <span className="equipo-name">FC Cartagena</span>
-            </a>
-            <a href="#" className="equipo-card">
-              <div className="equipo-shield shield-bur">BUR</div>
-              <span className="equipo-name">Tizona Burgos</span>
-            </a>
-            <a href="#" className="equipo-card">
-              <div className="equipo-shield shield-mel">MEL</div>
-              <span className="equipo-name">Melilla Ciudad Dep.</span>
-            </a>
-            <a href="#" className="equipo-card">
-              <div className="equipo-shield shield-pmr">PMR</div>
-              <span className="equipo-name">Palmer Basket</span>
-            </a>
+            {loadingEquipos ? (
+              <div style={{ gridColumn: '1 / -1', textAlign: 'center', padding: '1.5rem', opacity: 0.5 }}>
+                Cargando equipos…
+              </div>
+            ) : (
+              equipos.map((equipo) => (
+                <a href="#" key={equipo.id} className="equipo-card">
+                  <div className={`equipo-shield shield-${equipo.id}`}>{equipo.siglas}</div>
+                  <span className="equipo-name">{equipo.nombre}</span>
+                </a>
+              ))
+            )}
           </div>
         </div>
       </section>

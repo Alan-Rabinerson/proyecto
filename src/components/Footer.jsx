@@ -24,24 +24,17 @@ export default function Footer() {
               Portal de referencia de la Primera FEB, la segunda liga de baloncesto de España. Clasificaciones, resultados y estadísticas de los 17 equipos de la competición.
             </p>
             <div className="footer-social">
-              <a href="#" className="social-btn" aria-label="X / Twitter">𝕏</a>
+              <a href="#" className="social-btn" aria-label="X / Twitter">
+                <img src="/assets/icons/twitter.svg" alt="X / Twitter" />
+              </a>
               <a href="#" className="social-btn" aria-label="Instagram">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
-                  <circle cx="12" cy="12" r="4"/>
-                  <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/>
-                </svg>
+                <img src="/assets/icons/instagram.svg" alt="Instagram" />
               </a>
               <a href="#" className="social-btn" aria-label="YouTube">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/>
-                  <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="currentColor" stroke="none"/>
-                </svg>
+                <img src="/assets/icons/youtube.svg" alt="YouTube" />
               </a>
               <a href="#" className="social-btn" aria-label="TikTok">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.32 6.32 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07z"/>
-                </svg>
+                <img src="/assets/icons/tiktok.svg" alt="TikTok" />
               </a>
             </div>
           </div>
