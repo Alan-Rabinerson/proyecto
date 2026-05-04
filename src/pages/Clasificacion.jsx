@@ -1,4 +1,4 @@
-export default function About() {
+export default function Clasificacion() {
   return (
     <section className="mx-auto max-w-3xl px-4 bg-white p-6 rounded-lg">
       <header>

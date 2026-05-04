@@ -1,1 +1,1 @@
-npx @tailwindcss/cli -i ./src/styles/css/input.css -o ./src/styles/css/output.css --watch
+npx @tailwindcss/cli -i ./src/styles/input.css -o ./src/styles/output.css --watch
