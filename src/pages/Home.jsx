@@ -1,12 +1,15 @@
 import { useEffect, useState } from 'react'
 import { getClasificacion } from '../api/clasificacion'
 import { getEquipos } from '../api/equipos'
+import { getNoticias } from '../api/noticias'
 
 export default function PrimeraFebDemo() {
   const [clasificacion, setClasificacion] = useState([])
   const [loadingClasificacion, setLoadingClasificacion] = useState(true)
   const [equipos, setEquipos] = useState([])
   const [loadingEquipos, setLoadingEquipos] = useState(true)
+  const [noticias, setNoticias] = useState([])
+  const [loadingNoticias, setLoadingNoticias] = useState(true)
 
   useEffect(() => {
     getClasificacion().then((data) => {
@@ -16,6 +19,10 @@ export default function PrimeraFebDemo() {
     getEquipos().then((data) => {
       setEquipos(data)
       setLoadingEquipos(false)
+    })
+    getNoticias().then((data) => {
+      setNoticias(data)
+      setLoadingNoticias(false)
     })
   }, [])
 
@@ -412,57 +419,52 @@ export default function PrimeraFebDemo() {
           </div>
 
           <div className="noticias-grid">
+            {loadingNoticias ? (
+              <p style={{ opacity: 0.5 }}>Cargando noticias…</p>
+            ) : noticias.length === 0 ? (
+              <p style={{ opacity: 0.5 }}>No hay noticias publicadas.</p>
+            ) : (
+              <>
+                {/* Noticia destacada */}
+                <div className="noticia-featured">
+                  <div className="noticia-img">
+                    {noticias[0].imagen
+                      ? <img src={noticias[0].imagen} alt={noticias[0].titulo} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                      : <div className="noticia-img-placeholder">📰</div>
+                    }
+                    <div className="noticia-img-overlay"></div>
+                    <span className="noticia-cat">Noticias</span>
+                  </div>
+                  <div className="noticia-body">
+                    <h3 className="noticia-title">{noticias[0].titulo}</h3>
+                    {noticias[0].extracto && <p className="noticia-excerpt">{noticias[0].extracto}</p>}
+                    <div className="noticia-meta">
+                      <span>{noticias[0].autor}</span>
+                      <span>{noticias[0].fecha}</span>
+                    </div>
+                  </div>
+                </div>
 
-            <div className="noticia-featured">
-              <div className="noticia-img">
-                <div className="noticia-img-placeholder">🏀</div>
-                <div className="noticia-img-overlay"></div>
-                <span className="noticia-cat">Jornada 30</span>
-              </div>
-              <div className="noticia-body">
-                <h3 className="noticia-title">Leyma Coruña golpea en la cima y se acerca al ascenso directo ante un luchador Obradoiro</h3>
-                <p className="noticia-excerpt">Los gallegos protagonizan el choque del liderato en una J.30 que deja a Coruña a solo dos victorias de sellar el billete directo a la ACB. La afición del Coliseum vivió un partido de máxima tensión en los últimos minutos.</p>
-                <div className="noticia-meta">
-                  <span>Por Redacción FEB</span>
-                  <span>23 de abril de 2026</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="noticias-list">
-              <div className="noticia-small">
-                <div className="noticia-small-img">📊</div>
-                <div className="noticia-small-body">
-                  <div className="noticia-small-cat">Estadísticas</div>
-                  <div className="noticia-small-title">Granger firma 28 puntos en la victoria de Estudiantes ante HLA Alicante</div>
-                  <div className="noticia-small-date">20 abr 2026</div>
-                </div>
-              </div>
-              <div className="noticia-small">
-                <div className="noticia-small-img">🏆</div>
-                <div className="noticia-small-body">
-                  <div className="noticia-small-cat">Competición</div>
-                  <div className="noticia-small-title">La FEB confirma el formato del playoff de ascenso a la ACB para junio de 2026</div>
-                  <div className="noticia-small-date">19 abr 2026</div>
-                </div>
-              </div>
-              <div className="noticia-small">
-                <div className="noticia-small-img">📝</div>
-                <div className="noticia-small-body">
-                  <div className="noticia-small-cat">Resultados</div>
-                  <div className="noticia-small-title">Fuenlabrada suma su tercera victoria seguida y se afianza en puestos de playoff</div>
-                  <div className="noticia-small-date">19 abr 2026</div>
-                </div>
-              </div>
-              <div className="noticia-small">
-                <div className="noticia-small-img">🎙️</div>
-                <div className="noticia-small-body">
-                  <div className="noticia-small-cat">Entrevista</div>
-                  <div className="noticia-small-title">"Pelearemos hasta el final para mantenernos en Primera FEB" — técnico de Tizona Burgos</div>
-                  <div className="noticia-small-date">18 abr 2026</div>
-                </div>
-              </div>
-            </div>
+                {/* Noticias secundarias */}
+                {noticias.length > 1 && (
+                  <div className="noticias-list">
+                    {noticias.slice(1).map((n) => (
+                      <div className="noticia-small" key={n.id}>
+                        {n.imagen
+                          ? <img src={n.imagen} className="noticia-small-img" alt={n.titulo} style={{ objectFit: 'cover' }} />
+                          : <div className="noticia-small-img">📰</div>
+                        }
+                        <div className="noticia-small-body">
+                          <div className="noticia-small-cat">Noticias</div>
+                          <div className="noticia-small-title">{n.titulo}</div>
+                          <div className="noticia-small-date">{n.fechaCorta}</div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </>
+            )}
 
           </div>
         </div>

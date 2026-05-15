@@ -4,7 +4,6 @@ import { NavLink } from 'react-router-dom'
 const navItems = [
   { to: '/', label: 'Inicio', end: true },
   { to: '/primera-feb', label: 'Temporada' },
-  { to: '/bibliografia', label: 'Bibliografía' },
   { to: '/contact', label: 'Contacto' },
 ]
 

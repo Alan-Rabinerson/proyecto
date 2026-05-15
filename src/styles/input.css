@@ -91,6 +91,10 @@
     @apply bg-white overflow-x-hidden min-h-screen text-feb-dark;
   }
 
+  iframe {
+    @apply border-0 w-[100%] h-[90vh];
+  }
+
   #root {
     @apply min-h-screen flex flex-col;
   }

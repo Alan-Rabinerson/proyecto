@@ -240,9 +240,6 @@
   .block {
     display: block;
   }
-  .flex {
-    display: flex;
-  }
   .grid {
     display: grid;
   }
@@ -417,6 +414,12 @@
     overflow-x: hidden;
     background-color: var(--color-white);
     color: var(--color-feb-dark);
+  }
+  iframe {
+    height: 90vh;
+    width: 100%;
+    border-style: var(--tw-border-style);
+    border-width: 0px;
   }
   #root {
     display: flex;
