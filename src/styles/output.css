@@ -243,6 +243,9 @@
   .grid {
     display: grid;
   }
+  .inline-block {
+    display: inline-block;
+  }
   .w-12 {
     width: calc(var(--spacing) * 12);
   }

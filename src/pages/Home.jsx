@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { getClasificacion } from '../api/clasificacion'
 import { getEquipos } from '../api/equipos'
 import { getNoticias } from '../api/noticias'
@@ -426,7 +427,7 @@ export default function PrimeraFebDemo() {
             ) : (
               <>
                 {/* Noticia destacada */}
-                <div className="noticia-featured">
+                <Link to={`/noticias/${noticias[0].slug}`} className="noticia-featured">
                   <div className="noticia-img">
                     {noticias[0].imagen
                       ? <img src={noticias[0].imagen} alt={noticias[0].titulo} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
@@ -443,13 +444,13 @@ export default function PrimeraFebDemo() {
                       <span>{noticias[0].fecha}</span>
                     </div>
                   </div>
-                </div>
+                </Link>
 
                 {/* Noticias secundarias */}
                 {noticias.length > 1 && (
                   <div className="noticias-list">
                     {noticias.slice(1).map((n) => (
-                      <div className="noticia-small" key={n.id}>
+                      <Link to={`/noticias/${n.slug}`} className="noticia-small" key={n.id}>
                         {n.imagen
                           ? <img src={n.imagen} className="noticia-small-img" alt={n.titulo} style={{ objectFit: 'cover' }} />
                           : <div className="noticia-small-img">📰</div>
@@ -459,7 +460,7 @@ export default function PrimeraFebDemo() {
                           <div className="noticia-small-title">{n.titulo}</div>
                           <div className="noticia-small-date">{n.fechaCorta}</div>
                         </div>
-                      </div>
+                      </Link>
                     ))}
                   </div>
                 )}
