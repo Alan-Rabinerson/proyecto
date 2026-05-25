@@ -334,6 +334,8 @@
     background: rgba(248, 139, 1, 0.15);
     color: var(--feb-orange);
     padding: 2px 7px;
+  }
+  .live-badge.pulsing {
     animation: pulse 1.5s infinite;
   }
 
@@ -942,6 +944,186 @@
     @apply flex gap-5;
   }
 
+  /* — Selector de jornada — */
+  .jornada-selector-wrap {
+    @apply flex items-center gap-2.5;
+  }
+
+  .jornada-selector-label {
+    font-family: var(--font-title);
+    @apply text-[11px] font-semibold tracking-[.15em] uppercase;
+    color: var(--feb-mid);
+  }
+
+  .jornada-selector {
+    font-family: var(--font-title);
+    @apply text-[13px] font-semibold tracking-[.04em] border-0 rounded cursor-pointer px-4 py-2 outline-none transition-all duration-200;
+    background: var(--feb-white);
+    color: var(--feb-dark);
+    border: 1.5px solid var(--feb-border);
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.06);
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%238a8b8d' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 32px;
+  }
+  .jornada-selector:hover,
+  .jornada-selector:focus {
+    border-color: var(--feb-orange);
+    box-shadow: 0 0 0 3px rgba(248, 139, 1, 0.1);
+  }
+
+  /* — Tabs clasificación — */
+  .clasificacion-tabs {
+    @apply flex gap-1;
+  }
+
+  .clasificacion-tab {
+    font-family: var(--font-title);
+    @apply text-[12px] font-semibold tracking-[.1em] uppercase px-4 py-2 rounded border-0 cursor-pointer transition-all duration-200;
+    color: rgba(0, 0, 0, 0.45);
+    background: rgba(0, 0, 0, 0.05);
+  }
+  .clasificacion-tab:hover {
+    background: rgba(248, 139, 1, 0.1);
+    color: var(--feb-orange);
+  }
+  .clasificacion-tab.active {
+    background: var(--feb-orange);
+    color: var(--feb-white);
+  }
+
+  /* — Playoffs bracket — */
+  .playoffs-bracket {
+    @apply bg-white rounded-[10px] overflow-hidden;
+    border: 1px solid var(--feb-border);
+    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.06);
+    padding: 28px 24px 24px;
+  }
+
+  .playoffs-ronda-titulo {
+    font-family: var(--font-title);
+    @apply text-[11px] font-bold tracking-[.18em] uppercase mb-5;
+    color: var(--feb-orange);
+  }
+
+  .playoffs-grid {
+    @apply grid gap-4;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .playoff-serie {
+    @apply rounded-[8px] p-5 relative;
+    border: 1.5px solid var(--feb-border);
+    background: #fafbfc;
+  }
+  .playoff-serie.clasificado {
+    border-color: rgba(248, 139, 1, 0.3);
+    background: rgba(248, 139, 1, 0.03);
+  }
+
+  .playoff-serie-badge {
+    font-family: var(--font-title);
+    @apply absolute top-3.5 right-4 text-[9px] font-bold tracking-widest uppercase px-2 py-0.75 rounded-[3px];
+    background: rgba(0, 0, 0, 0.06);
+    color: var(--feb-mid);
+  }
+  .playoff-serie-badge.en-curso {
+    background: rgba(248, 139, 1, 0.15);
+    color: var(--feb-orange);
+  }
+
+  .playoff-equipo {
+    @apply flex items-center gap-2.5 py-2.5;
+    border-bottom: 1px solid var(--feb-border);
+  }
+  .playoff-equipo:last-of-type {
+    border-bottom: none;
+  }
+  .playoff-equipo.ganando .playoff-equipo-nombre {
+    color: var(--feb-orange);
+  }
+  .playoff-equipo.ganando .playoff-victorias {
+    color: var(--feb-orange);
+  }
+
+  .playoff-equipo-nombre {
+    font-family: var(--font-title);
+    @apply text-[14px] font-semibold flex-1;
+    color: var(--feb-dark);
+  }
+
+  .playoff-seed {
+    @apply text-xs;
+    color: rgba(0, 0, 0, 0.35);
+  }
+
+  .playoff-victorias {
+    font-family: var(--font-title);
+    @apply text-[22px] font-bold min-w-6 text-right;
+    color: rgba(0, 0, 0, 0.2);
+  }
+  .playoff-victorias.lider {
+    color: var(--feb-orange);
+  }
+
+  .playoff-clasificado-label {
+    font-family: var(--font-title);
+    @apply text-[10px] font-semibold tracking-[.08em] mt-3;
+    color: var(--feb-orange);
+  }
+
+  .playoffs-proximas-rondas {
+    @apply grid gap-4 mt-6;
+    grid-template-columns: repeat(2, 1fr);
+    border-top: 1px solid var(--feb-border);
+    padding-top: 20px;
+  }
+
+  .proxima-ronda {
+    @apply rounded-[8px] p-4;
+    border: 1.5px dashed var(--feb-border);
+    background: rgba(0, 0, 0, 0.015);
+  }
+
+  .proxima-ronda-titulo {
+    font-family: var(--font-title);
+    @apply text-[11px] font-bold tracking-[.15em] uppercase mb-3;
+    color: rgba(0, 0, 0, 0.35);
+  }
+
+  .proxima-ronda-cruces {
+    @apply flex flex-col gap-2;
+  }
+
+  .cruce-item {
+    font-family: var(--font-title);
+    @apply text-[13px] font-semibold flex items-center gap-2;
+    color: rgba(0, 0, 0, 0.3);
+  }
+  .cruce-item span {
+    @apply text-[11px] font-normal;
+    color: rgba(0, 0, 0, 0.18);
+  }
+
+  /* — Horarios — */
+  .horarios-section {
+    background: var(--feb-bg);
+  }
+
+  .partido-serie-estado {
+    font-family: var(--font-title);
+    @apply text-[10px] font-semibold tracking-[.08em] uppercase mb-3 px-2.5 py-1 rounded-[3px] inline-block;
+    background: rgba(100, 149, 237, 0.1);
+    color: #5580d0;
+  }
+
+  .partidos-loading {
+    @apply col-span-full text-center py-10 text-sm;
+    color: var(--feb-mid);
+  }
+
   /* — Menú móvil — */
   .nav-mobile-toggle {
     @apply hidden border-0 bg-transparent cursor-pointer p-1.5 ml-auto;
@@ -1011,6 +1193,18 @@
   }
   .equipos-scroll {
     grid-template-columns: repeat(3, 1fr);
+  }
+  .playoffs-grid {
+    grid-template-columns: 1fr;
+  }
+  .playoffs-proximas-rondas {
+    grid-template-columns: 1fr;
+  }
+  .section-header {
+    gap: 14px;
+  }
+  .jornada-selector-wrap {
+    align-self: flex-start;
   }
   .stats-bar-inner {
     grid-template-columns: repeat(2, 1fr);

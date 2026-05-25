@@ -3,41 +3,75 @@ import { Link } from 'react-router-dom'
 import { getClasificacion } from '../api/clasificacion'
 import { getEquipos } from '../api/equipos'
 import { getNoticias } from '../api/noticias'
+import { getResultados, JORNADAS_RESULTADOS } from '../api/resultados'
+import { getHorarios, JORNADAS_HORARIOS } from '../api/horarios'
+
+const PLAYOFFS_SERIES = [
+  {
+    id: 'qf1',
+    ronda: 'Cuartos de Final',
+    equipoA: { nombre: 'Movistar Estudiantes', siglas: 'EST', clase: 'shield-est', seed: 2 },
+    equipoB: { nombre: 'HLA Alicante', siglas: 'ALI', clase: 'shield-ali', seed: 9 },
+    gA: 3, gB: 0, estado: 'clasificado', clasificado: 'Movistar Estudiantes',
+  },
+  {
+    id: 'qf2',
+    ronda: 'Cuartos de Final',
+    equipoA: { nombre: 'Súper Agropal Palencia', siglas: 'PAL', clase: 'shield-pal', seed: 3 },
+    equipoB: { nombre: 'Flexicar Fuenlabrada', siglas: 'FUE', clase: 'shield-fue', seed: 7 },
+    gA: 1, gB: 2, estado: 'en_curso',
+  },
+  {
+    id: 'qf3',
+    ronda: 'Cuartos de Final',
+    equipoA: { nombre: 'Leyma Coruña', siglas: 'COR', clase: 'shield-cor', seed: 2 },
+    equipoB: { nombre: 'Hestia Menorca', siglas: 'MEN', clase: 'shield-men', seed: 8 },
+    gA: 2, gB: 1, estado: 'en_curso',
+  },
+  {
+    id: 'qf4',
+    ronda: 'Cuartos de Final',
+    equipoA: { nombre: 'Inveready Gipuzkoa', siglas: 'GIP', clase: 'shield-gip', seed: 5 },
+    equipoB: { nombre: 'Alimerka Oviedo', siglas: 'OVI', clase: 'shield-ovi', seed: 6 },
+    gA: 1, gB: 2, estado: 'en_curso',
+  },
+]
 
 export default function PrimeraFebDemo() {
   const [clasificacion, setClasificacion] = useState([])
   const [loadingClasificacion, setLoadingClasificacion] = useState(true)
+  const [vistaClasificacion, setVistaClasificacion] = useState('tabla')
+
   const [equipos, setEquipos] = useState([])
   const [loadingEquipos, setLoadingEquipos] = useState(true)
+
   const [noticias, setNoticias] = useState([])
   const [loadingNoticias, setLoadingNoticias] = useState(true)
 
+  const [jornadaResultados, setJornadaResultados] = useState('J3-Playoffs')
+  const [resultados, setResultados] = useState(null)
+  const [loadingResultados, setLoadingResultados] = useState(true)
+
+  const [jornadaHorarios, setJornadaHorarios] = useState('J4-Playoffs')
+  const [horarios, setHorarios] = useState(null)
+  const [loadingHorarios, setLoadingHorarios] = useState(true)
+
   useEffect(() => {
-    getClasificacion().then((data) => {
-      setClasificacion(data)
-      setLoadingClasificacion(false)
-    })
-    getEquipos().then((data) => {
-      setEquipos(data)
-      setLoadingEquipos(false)
-    })
-    getNoticias().then((data) => {
-      setNoticias(data)
-      setLoadingNoticias(false)
-    })
+    getClasificacion().then((data) => { setClasificacion(data); setLoadingClasificacion(false) })
+    getEquipos().then((data) => { setEquipos(data); setLoadingEquipos(false) })
+    getNoticias().then((data) => { setNoticias(data); setLoadingNoticias(false) })
   }, [])
 
   useEffect(() => {
-    let score = 82
-    const interval = setInterval(() => {
-      const scoreEls = document.querySelectorAll('.score-box span:first-child')
-      if (scoreEls.length > 0 && Math.random() > 0.7) {
-        score += [1, 2, 3][Math.floor(Math.random() * 3)]
-        scoreEls[0].textContent = String(score)
-      }
-    }, 8000)
-    return () => clearInterval(interval)
-  }, [])
+    setLoadingResultados(true)
+    getResultados(jornadaResultados).then((data) => { setResultados(data); setLoadingResultados(false) })
+  }, [jornadaResultados])
+
+  useEffect(() => {
+    setLoadingHorarios(true)
+    getHorarios(jornadaHorarios).then((data) => { setHorarios(data); setLoadingHorarios(false) })
+  }, [jornadaHorarios])
+
 
   return (
     <main>
@@ -48,7 +82,7 @@ export default function PrimeraFebDemo() {
         <div className="hero-grid-lines"></div>
 
         <div className="hero-content">
-          <div className="hero-badge">Temporada 2025/26 en directo</div>
+          <div className="hero-badge">Play-offs 2025/26 · Cuartos de Final</div>
           <h1 className="hero-title">
             La segunda<br />
             <em>gran liga</em><br />
@@ -60,55 +94,55 @@ export default function PrimeraFebDemo() {
             de los 17 equipos de la competición.
           </p>
           <div className="hero-actions">
-            <a href="#partidos" className="btn-primary">Ver partidos</a>
+            <a href="#resultados" className="btn-primary">Ver resultados</a>
             <a href="#clasificacion" className="btn-ghost">Clasificación</a>
           </div>
         </div>
 
         <div className="hero-panel">
-          <div className="panel-label">🔴 En directo — J.30</div>
+          <div className="panel-label">HOY · Play-offs J4 · 24/05/2026</div>
 
           <div className="live-card featured">
             <div className="live-jornada">
-              Jornada 30
-              <span className="live-badge">LIVE 4T · 3'</span>
+              Play-offs · J4 · Serie 2-1 Coruña
+              <span className="live-badge">HOY 19:00</span>
             </div>
             <div className="match-row">
-              <span className="team-name">Leyma Coruña</span>
-              <div className="score-box">
-                <span>82</span>
-                <span className="score-sep">–</span>
-                <span>74</span>
+              <span className="team-name">Hestia Menorca</span>
+              <div className="score-box score-box-muted">
+                <span className="score-box-time">19:00</span>
               </div>
-              <span className="team-name away">Monbus Obradoiro</span>
+              <span className="team-name away">Leyma Coruña</span>
             </div>
-            <div className="match-time">Coliseum A Coruña · 18:30</div>
+            <div className="match-time">Pavelló Menorca · Mahón</div>
           </div>
 
           <div className="live-card">
-            <div className="live-jornada">Jornada 29</div>
+            <div className="live-jornada">Play-offs · J3 · 22/05/2026</div>
             <div className="match-row">
-              <span className="team-name">Movistar Estudiantes</span>
+              <span className="team-name">Hestia Menorca</span>
               <div className="score-box score-box-dim">
-                <span>89</span>
+                <span>85</span>
                 <span className="score-sep">–</span>
                 <span>82</span>
               </div>
-              <span className="team-name away">HLA Alicante</span>
+              <span className="team-name away">Leyma Coruña</span>
             </div>
-            <div className="match-time">Finalizado</div>
+            <div className="match-time">Finalizado · Serie 2-1 Coruña</div>
           </div>
 
           <div className="live-card">
-            <div className="live-jornada">Jornada 30</div>
+            <div className="live-jornada">
+              Play-offs · J4 · Serie 2-1 Fuenlabrada
+            </div>
             <div className="match-row">
               <span className="team-name">Flexicar Fuenlabrada</span>
               <div className="score-box score-box-muted">
-                <span className="score-box-time">20:00</span>
+                <span className="score-box-time">19:00</span>
               </div>
-              <span className="team-name away">Caja Rural Zamora</span>
+              <span className="team-name away">S. Agropal Palencia</span>
             </div>
-            <div className="match-time">Mañana · Pab. Fernando Martín</div>
+            <div className="match-time">HOY · Pab. Fernando Martín · Madrid</div>
           </div>
         </div>
       </div>
@@ -116,16 +150,20 @@ export default function PrimeraFebDemo() {
       {/* TICKER */}
       <div className="ticker">
         <div className="ticker-track">
-          <span className="ticker-item">Leyma Coruña 82 – 74 Monbus Obradoiro · EN DIRECTO</span>
-          <span className="ticker-item">Movistar Estudiantes 89 – 82 HLA Alicante · FINAL</span>
-          <span className="ticker-item">Fuenlabrada 77 – 69 Hestia Menorca · FINAL</span>
-          <span className="ticker-item">Coruña sigue líder con 27 victorias · J.30</span>
-          <span className="ticker-item">S. Agropal Palencia 92 – 81 Inveready Gipuzkoa · FINAL</span>
-          <span className="ticker-item">Leyma Coruña 82 – 74 Monbus Obradoiro · EN DIRECTO</span>
-          <span className="ticker-item">Movistar Estudiantes 89 – 82 HLA Alicante · FINAL</span>
-          <span className="ticker-item">Fuenlabrada 77 – 69 Hestia Menorca · FINAL</span>
-          <span className="ticker-item">Coruña sigue líder con 27 victorias · J.30</span>
-          <span className="ticker-item">S. Agropal Palencia 92 – 81 Inveready Gipuzkoa · FINAL</span>
+          <span className="ticker-item">PLAY-OFFS J4 · HOY 19:00 — Hestia Menorca vs Leyma Coruña · Serie 2-1 Coruña</span>
+          <span className="ticker-item">PLAY-OFFS J4 · HOY 19:00 — Fuenlabrada vs S. Agropal Palencia · Serie 2-1 Fuenlabrada</span>
+          <span className="ticker-item">PLAY-OFFS J4 · HOY 20:00 — Inveready Gipuzkoa vs Alimerka Oviedo · Serie 2-1 Oviedo</span>
+          <span className="ticker-item">J3 Play-offs · HLA Alicante 72 – 113 Movistar Estudiantes · Movistar pasa a semis (3-0)</span>
+          <span className="ticker-item">J3 Play-offs · Hestia Menorca 85 – 82 Leyma Coruña · FINAL</span>
+          <span className="ticker-item">J3 Play-offs · Fuenlabrada 88 – 81 S. Agropal Palencia · FINAL</span>
+          <span className="ticker-item">J3 Play-offs · Alimerka Oviedo 82 – 75 Inveready Gipuzkoa · FINAL</span>
+          <span className="ticker-item">PLAY-OFFS J4 · HOY 19:00 — Hestia Menorca vs Leyma Coruña · Serie 2-1 Coruña</span>
+          <span className="ticker-item">PLAY-OFFS J4 · HOY 19:00 — Fuenlabrada vs S. Agropal Palencia · Serie 2-1 Fuenlabrada</span>
+          <span className="ticker-item">PLAY-OFFS J4 · HOY 20:00 — Inveready Gipuzkoa vs Alimerka Oviedo · Serie 2-1 Oviedo</span>
+          <span className="ticker-item">J3 Play-offs · HLA Alicante 72 – 113 Movistar Estudiantes · Movistar pasa a semis (3-0)</span>
+          <span className="ticker-item">J3 Play-offs · Hestia Menorca 85 – 82 Leyma Coruña · FINAL</span>
+          <span className="ticker-item">J3 Play-offs · Fuenlabrada 88 – 81 S. Agropal Palencia · FINAL</span>
+          <span className="ticker-item">J3 Play-offs · Alimerka Oviedo 82 – 75 Inveready Gipuzkoa · FINAL</span>
         </div>
       </div>
 
@@ -157,226 +195,266 @@ export default function PrimeraFebDemo() {
           <div className="section-header">
             <div>
               <h2 className="section-title">Clasifi<span>cación</span></h2>
-              <p className="section-sub">Temporada 2025/26 · Actualizado tras J.29</p>
+              <p className="section-sub">Temporada 2025/26 · Actualizado tras J.32</p>
             </div>
-            <a href="#" className="see-all">Ver tabla completa</a>
+            <div className="clasificacion-tabs">
+              <button
+                className={`clasificacion-tab${vistaClasificacion === 'tabla' ? ' active' : ''}`}
+                onClick={() => setVistaClasificacion('tabla')}
+              >
+                Tabla
+              </button>
+              <button
+                className={`clasificacion-tab${vistaClasificacion === 'playoffs' ? ' active' : ''}`}
+                onClick={() => setVistaClasificacion('playoffs')}
+              >
+                Play-offs
+              </button>
+            </div>
           </div>
 
-          <div className="tabla-wrapper">
-            <table>
-              <thead>
-                <tr>
-                  <th className="w-12">#</th>
-                  <th>Equipo</th>
-                  <th>PJ</th>
-                  <th>PG</th>
-                  <th>PP</th>
-                  <th>PF</th>
-                  <th>PC</th>
-                  <th>Forma</th>
-                  <th>PTS</th>
-                </tr>
-              </thead>
-              <tbody>
-                {loadingClasificacion ? (
+          {vistaClasificacion === 'tabla' ? (
+            <div className="tabla-wrapper">
+              <table>
+                <thead>
                   <tr>
-                    <td colSpan={9} style={{ textAlign: 'center', padding: '1.5rem', opacity: 0.5 }}>
-                      Cargando clasificación…
-                    </td>
+                    <th className="w-12">#</th>
+                    <th>Equipo</th>
+                    <th>PJ</th>
+                    <th>PG</th>
+                    <th>PP</th>
+                    <th>PF</th>
+                    <th>PC</th>
+                    <th>Forma</th>
+                    <th>PTS</th>
                   </tr>
-                ) : (
-                  clasificacion.map((equipo) => (
-                    <tr key={equipo.pos} className={equipo.tipo ?? ''}>
-                      <td>
-                        <div className={['pos-badge', equipo.badgeVariant].filter(Boolean).join(' ')}>
-                          {equipo.pos}
-                        </div>
+                </thead>
+                <tbody>
+                  {loadingClasificacion ? (
+                    <tr>
+                      <td colSpan={9} style={{ textAlign: 'center', padding: '1.5rem', opacity: 0.5 }}>
+                        Cargando clasificación…
                       </td>
-                      <td>{equipo.nombre}</td>
-                      <td>{equipo.pj}</td>
-                      <td>{equipo.pg}</td>
-                      <td>{equipo.pp}</td>
-                      <td>{equipo.pf.toLocaleString('es-ES')}</td>
-                      <td>{equipo.pc.toLocaleString('es-ES')}</td>
-                      <td>
-                        <div className="form-dots">
-                          {equipo.forma.map((r, i) => (
-                            <div key={i} className={`dot ${r}`}></div>
-                          ))}
-                        </div>
-                      </td>
-                      <td className="pts-cell">{equipo.pts}</td>
                     </tr>
-                  ))
-                )}
-              </tbody>
-            </table>
-            <div className="table-legend">
-              <span className="table-legend-item">
-                <span className="table-legend-dot legend-dot-promotion"></span> Ascenso ACB
-              </span>
-              <span className="table-legend-item">
-                <span className="table-legend-dot legend-dot-playoff"></span> Playoff ascenso
-              </span>
-              <span className="table-legend-item">
-                <span className="table-legend-dot legend-dot-relegation"></span> Descenso
-              </span>
+                  ) : (
+                    clasificacion.map((equipo) => (
+                      <tr key={equipo.pos} className={equipo.tipo ?? ''}>
+                        <td>
+                          <div className={['pos-badge', equipo.badgeVariant].filter(Boolean).join(' ')}>
+                            {equipo.pos}
+                          </div>
+                        </td>
+                        <td>{equipo.nombre}</td>
+                        <td>{equipo.pj}</td>
+                        <td>{equipo.pg}</td>
+                        <td>{equipo.pp}</td>
+                        <td>{equipo.pf.toLocaleString('es-ES')}</td>
+                        <td>{equipo.pc.toLocaleString('es-ES')}</td>
+                        <td>
+                          <div className="form-dots">
+                            {equipo.forma.map((r, i) => (
+                              <div key={i} className={`dot ${r}`}></div>
+                            ))}
+                          </div>
+                        </td>
+                        <td className="pts-cell">{equipo.pts}</td>
+                      </tr>
+                    ))
+                  )}
+                </tbody>
+              </table>
+              <div className="table-legend">
+                <span className="table-legend-item">
+                  <span className="table-legend-dot legend-dot-promotion"></span> Ascenso ACB
+                </span>
+                <span className="table-legend-item">
+                  <span className="table-legend-dot legend-dot-playoff"></span> Playoff ascenso
+                </span>
+                <span className="table-legend-item">
+                  <span className="table-legend-dot legend-dot-relegation"></span> Descenso
+                </span>
+              </div>
             </div>
+          ) : (
+            <div className="playoffs-bracket">
+              <div className="playoffs-ronda-titulo">Cuartos de Final · Al mejor de 5</div>
+              <div className="playoffs-grid">
+                {PLAYOFFS_SERIES.map((serie) => (
+                  <div key={serie.id} className={`playoff-serie${serie.estado === 'clasificado' ? ' clasificado' : ''}`}>
+                    {serie.estado === 'clasificado' && (
+                      <div className="playoff-serie-badge">Clasificado</div>
+                    )}
+                    {serie.estado === 'en_curso' && (
+                      <div className="playoff-serie-badge en-curso">En curso</div>
+                    )}
+                    <div className={`playoff-equipo${serie.gA > serie.gB ? ' ganando' : ''}`}>
+                      <div className={`team-shield ${serie.equipoA.clase}`}>{serie.equipoA.siglas}</div>
+                      <span className="playoff-equipo-nombre">{serie.equipoA.nombre}</span>
+                      <span className="playoff-seed">({serie.equipoA.seed}º)</span>
+                      <span className={`playoff-victorias${serie.gA > serie.gB ? ' lider' : ''}`}>{serie.gA}</span>
+                    </div>
+                    <div className={`playoff-equipo${serie.gB > serie.gA ? ' ganando' : ''}`}>
+                      <div className={`team-shield ${serie.equipoB.clase}`}>{serie.equipoB.siglas}</div>
+                      <span className="playoff-equipo-nombre">{serie.equipoB.nombre}</span>
+                      <span className="playoff-seed">({serie.equipoB.seed}º)</span>
+                      <span className={`playoff-victorias${serie.gB > serie.gA ? ' lider' : ''}`}>{serie.gB}</span>
+                    </div>
+                    {serie.clasificado && (
+                      <div className="playoff-clasificado-label">✓ {serie.clasificado} pasa a semis</div>
+                    )}
+                  </div>
+                ))}
+              </div>
+              <div className="playoffs-proximas-rondas">
+                <div className="proxima-ronda">
+                  <div className="proxima-ronda-titulo">Semifinales</div>
+                  <div className="proxima-ronda-cruces">
+                    <div className="cruce-item">Ganador QF1 <span>vs</span> Ganador QF2</div>
+                    <div className="cruce-item">Ganador QF3 <span>vs</span> Ganador QF4</div>
+                  </div>
+                </div>
+                <div className="proxima-ronda">
+                  <div className="proxima-ronda-titulo">Final</div>
+                  <div className="proxima-ronda-cruces">
+                    <div className="cruce-item">Ganador SF1 <span>vs</span> Ganador SF2</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* RESULTADOS */}
+      <section id="resultados">
+        <div className="container">
+          <div className="section-header">
+            <div>
+              <h2 className="section-title">Resul<span>tados</span></h2>
+              <p className="section-sub">
+                {resultados ? resultados.fecha : ''}
+              </p>
+            </div>
+            <div className="jornada-selector-wrap">
+              <label className="jornada-selector-label" htmlFor="sel-resultados">Jornada</label>
+              <select
+                id="sel-resultados"
+                className="jornada-selector"
+                value={jornadaResultados}
+                onChange={(e) => setJornadaResultados(e.target.value)}
+              >
+                {JORNADAS_RESULTADOS.map((j) => (
+                  <option key={j.key} value={j.key}>{j.label}</option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <div className="partidos-grid">
+            {loadingResultados ? (
+              <div className="partidos-loading">Cargando resultados…</div>
+            ) : !resultados ? (
+              <div className="partidos-loading">No hay datos disponibles.</div>
+            ) : (
+              resultados.partidos.map((p, i) => {
+                const localGana = p.ptsL > p.ptsV
+                return (
+                  <div className="partido-card" key={i}>
+                    <div className="partido-meta">
+                      <span className="partido-jornada">{resultados.label}</span>
+                      <span className="partido-estado estado-finalizado">Final</span>
+                    </div>
+                    <div className="partido-teams">
+                      <div className="partido-team">
+                        <div className="team-shield shield-cor" style={{ fontSize: '9px' }}>
+                          {p.local.substring(0, 3).toUpperCase()}
+                        </div>
+                        <span className="partido-team-name">{p.local}</span>
+                        <span className={`partido-score ${localGana ? 'winner' : 'loser'}`}>{p.ptsL}</span>
+                      </div>
+                      <div className="partido-team">
+                        <div className="team-shield shield-gip" style={{ fontSize: '9px' }}>
+                          {p.visitante.substring(0, 3).toUpperCase()}
+                        </div>
+                        <span className="partido-team-name">{p.visitante}</span>
+                        <span className={`partido-score ${!localGana ? 'winner' : 'loser'}`}>{p.ptsV}</span>
+                      </div>
+                    </div>
+                    <div className="partido-footer">
+                      <span>{p.pista}</span>
+                      <span>{p.hora}</span>
+                    </div>
+                  </div>
+                )
+              })
+            )}
           </div>
         </div>
       </section>
 
-      {/* PARTIDOS */}
-      <section id="partidos">
+      {/* HORARIOS */}
+      <section id="horarios" className="horarios-section">
         <div className="container">
           <div className="section-header">
             <div>
-              <h2 className="section-title">Últimos <span>Partidos</span></h2>
-              <p className="section-sub">Jornadas 29 – 30 · Temporada 2025/26</p>
+              <h2 className="section-title">Hora<span>rios</span></h2>
+              <p className="section-sub">
+                {horarios ? horarios.fecha : ''}
+              </p>
             </div>
-            <a href="#" className="see-all">Calendario completo</a>
+            <div className="jornada-selector-wrap">
+              <label className="jornada-selector-label" htmlFor="sel-horarios">Jornada</label>
+              <select
+                id="sel-horarios"
+                className="jornada-selector"
+                value={jornadaHorarios}
+                onChange={(e) => setJornadaHorarios(e.target.value)}
+              >
+                {JORNADAS_HORARIOS.map((j) => (
+                  <option key={j.key} value={j.key}>{j.label}</option>
+                ))}
+              </select>
+            </div>
           </div>
 
           <div className="partidos-grid">
-
-            <div className="partido-card">
-              <div className="partido-meta">
-                <span className="partido-jornada">J.30</span>
-                <span className="partido-estado estado-live">🔴 En directo</span>
-              </div>
-              <div className="partido-teams">
-                <div className="partido-team">
-                  <div className="team-shield shield-cor">COR</div>
-                  <span className="partido-team-name">Leyma Coruña</span>
-                  <span className="partido-score winner">82</span>
+            {loadingHorarios ? (
+              <div className="partidos-loading">Cargando horarios…</div>
+            ) : !horarios ? (
+              <div className="partidos-loading">No hay datos disponibles.</div>
+            ) : (
+              horarios.partidos.map((p, i) => (
+                <div className="partido-card" key={i}>
+                  <div className="partido-meta">
+                    <span className="partido-jornada">{horarios.label}</span>
+                    <span className="partido-estado estado-proximo">Próximo</span>
+                  </div>
+                  {p.serie && (
+                    <div className="partido-serie-estado">Serie · {p.serie}</div>
+                  )}
+                  <div className="partido-teams">
+                    <div className="partido-team">
+                      <div className="team-shield shield-cor" style={{ fontSize: '9px' }}>
+                        {p.local.substring(0, 3).toUpperCase()}
+                      </div>
+                      <span className="partido-team-name">{p.local}</span>
+                      <span className="partido-score upcoming">–</span>
+                    </div>
+                    <div className="partido-team">
+                      <div className="team-shield shield-gip" style={{ fontSize: '9px' }}>
+                        {p.visitante.substring(0, 3).toUpperCase()}
+                      </div>
+                      <span className="partido-team-name">{p.visitante}</span>
+                      <span className="partido-score upcoming">–</span>
+                    </div>
+                  </div>
+                  <div className="partido-footer">
+                    <span>{p.pista}</span>
+                    <span>{p.hora}</span>
+                  </div>
                 </div>
-                <div className="partido-team">
-                  <div className="team-shield shield-obr">OBR</div>
-                  <span className="partido-team-name">Monbus Obradoiro</span>
-                  <span className="partido-score loser">74</span>
-                </div>
-              </div>
-              <div className="partido-footer">
-                <span>Coliseum · A Coruña</span>
-                <span>4.º cuarto · 3'</span>
-              </div>
-            </div>
-
-            <div className="partido-card">
-              <div className="partido-meta">
-                <span className="partido-jornada">J.29</span>
-                <span className="partido-estado estado-finalizado">Final</span>
-              </div>
-              <div className="partido-teams">
-                <div className="partido-team">
-                  <div className="team-shield shield-est">EST</div>
-                  <span className="partido-team-name">Movistar Estudiantes</span>
-                  <span className="partido-score winner">89</span>
-                </div>
-                <div className="partido-team">
-                  <div className="team-shield shield-ali">ALI</div>
-                  <span className="partido-team-name">HLA Alicante</span>
-                  <span className="partido-score loser">82</span>
-                </div>
-              </div>
-              <div className="partido-footer">
-                <span>WiZink Center · Madrid</span>
-                <span>Dom 20/04 · 18:00</span>
-              </div>
-            </div>
-
-            <div className="partido-card">
-              <div className="partido-meta">
-                <span className="partido-jornada">J.29</span>
-                <span className="partido-estado estado-finalizado">Final</span>
-              </div>
-              <div className="partido-teams">
-                <div className="partido-team">
-                  <div className="team-shield shield-fue">FUE</div>
-                  <span className="partido-team-name">Flexicar Fuenlabrada</span>
-                  <span className="partido-score winner">77</span>
-                </div>
-                <div className="partido-team">
-                  <div className="team-shield shield-men">MEN</div>
-                  <span className="partido-team-name">Hestia Menorca</span>
-                  <span className="partido-score loser">69</span>
-                </div>
-              </div>
-              <div className="partido-footer">
-                <span>Pab. Fernando Martín · Madrid</span>
-                <span>Sáb 19/04 · 19:30</span>
-              </div>
-            </div>
-
-            <div className="partido-card">
-              <div className="partido-meta">
-                <span className="partido-jornada">J.29</span>
-                <span className="partido-estado estado-finalizado">Final</span>
-              </div>
-              <div className="partido-teams">
-                <div className="partido-team">
-                  <div className="team-shield shield-pal">PAL</div>
-                  <span className="partido-team-name">S. Agropal Palencia</span>
-                  <span className="partido-score winner">92</span>
-                </div>
-                <div className="partido-team">
-                  <div className="team-shield shield-gip">GIP</div>
-                  <span className="partido-team-name">Inveready Gipuzkoa</span>
-                  <span className="partido-score loser">81</span>
-                </div>
-              </div>
-              <div className="partido-footer">
-                <span>Pab. Municipal · Palencia</span>
-                <span>Sáb 19/04 · 17:00</span>
-              </div>
-            </div>
-
-            <div className="partido-card">
-              <div className="partido-meta">
-                <span className="partido-jornada">J.30</span>
-                <span className="partido-estado estado-proximo">Próximo</span>
-              </div>
-              <div className="partido-teams">
-                <div className="partido-team">
-                  <div className="team-shield shield-zam">ZAM</div>
-                  <span className="partido-team-name">Caja Rural Zamora</span>
-                  <span className="partido-score upcoming">–</span>
-                </div>
-                <div className="partido-team">
-                  <div className="team-shield shield-ovi">OVI</div>
-                  <span className="partido-team-name">Alimerka Oviedo</span>
-                  <span className="partido-score upcoming">–</span>
-                </div>
-              </div>
-              <div className="partido-footer">
-                <span>Pab. Ángel Nieto · Zamora</span>
-                <span>Dom 27/04 · 18:00</span>
-              </div>
-            </div>
-
-            <div className="partido-card">
-              <div className="partido-meta">
-                <span className="partido-jornada">J.30</span>
-                <span className="partido-estado estado-proximo">Próximo</span>
-              </div>
-              <div className="partido-teams">
-                <div className="partido-team">
-                  <div className="team-shield shield-bur">BUR</div>
-                  <span className="partido-team-name">Tizona Burgos</span>
-                  <span className="partido-score upcoming">–</span>
-                </div>
-                <div className="partido-team">
-                  <div className="team-shield shield-our">OUR</div>
-                  <span className="partido-team-name">Cloud.Gal Ourense</span>
-                  <span className="partido-score upcoming">–</span>
-                </div>
-              </div>
-              <div className="partido-footer">
-                <span>Col. Marcelino Camacho · Burgos</span>
-                <span>Dom 27/04 · 20:00</span>
-              </div>
-            </div>
-
+              ))
+            )}
           </div>
         </div>
       </section>
@@ -426,7 +504,6 @@ export default function PrimeraFebDemo() {
               <p style={{ opacity: 0.5 }}>No hay noticias publicadas.</p>
             ) : (
               <>
-                {/* Noticia destacada */}
                 <Link to={`/noticias/${noticias[0].slug}`} className="noticia-featured">
                   <div className="noticia-img">
                     {noticias[0].imagen
@@ -446,7 +523,6 @@ export default function PrimeraFebDemo() {
                   </div>
                 </Link>
 
-                {/* Noticias secundarias */}
                 {noticias.length > 1 && (
                   <div className="noticias-list">
                     {noticias.slice(1).map((n) => (
@@ -466,7 +542,6 @@ export default function PrimeraFebDemo() {
                 )}
               </>
             )}
-
           </div>
         </div>
       </section>
