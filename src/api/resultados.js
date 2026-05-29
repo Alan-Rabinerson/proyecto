@@ -1,4 +1,13 @@
 const _partidos = {
+  'J4-Playoffs': {
+    label: 'Jornada 4 · Play-offs',
+    fecha: '24/05/2026',
+    completada: true,
+    partidos: [
+      { local: 'Hestia Menorca', visitante: 'Leyma Coruña', ptsL: 76, ptsV: 87, estado: 'Final', hora: '19:00', pista: 'Pavelló Menorca · Mahón' },
+      { local: 'Flexicar Fuenlabrada', visitante: 'Súper Agropal Palencia', ptsL: 78, ptsV: 72, estado: 'Final', hora: '19:00', pista: 'Pab. Fernando Martín · Fuenlabrada' },
+    ],
+  },
   'J1-Playoffs': {
     label: 'Jornada 1 · Play-offs',
     fecha: '14/05/2026',
@@ -84,6 +93,7 @@ const _partidos = {
 }
 
 export const JORNADAS_RESULTADOS = [
+  { key: 'J4-Playoffs', label: 'Jornada 4 · Play-offs' },
   { key: 'J3-Playoffs', label: 'Jornada 3 · Play-offs' },
   { key: 'J2-Playoffs', label: 'Jornada 2 · Play-offs' },
   { key: 'J1-Playoffs', label: 'Jornada 1 · Play-offs' },
@@ -93,7 +103,7 @@ export const JORNADAS_RESULTADOS = [
   { key: 'J29', label: 'Jornada 29 · Liga Regular' },
 ]
 
-export function getResultados(jornada = 'J3-Playoffs') {
+export function getResultados(jornada = 'J4-Playoffs') {
   return new Promise((resolve) => {
     setTimeout(() => resolve(_partidos[jornada] ?? null), 400)
   })

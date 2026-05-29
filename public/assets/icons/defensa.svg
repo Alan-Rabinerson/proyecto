@@ -1,0 +1,25 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="shield-clip">
+      <path d="M256 52L108 112V228C108 336 172 422 256 470C340 422 404 336 404 228V112L256 52Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Borde oscuro / sombra -->
+  <path
+    d="M256 32L90 96V228C90 344 158 436 256 484C354 436 422 344 422 228V96L256 32Z"
+    fill="#b36000"
+  />
+
+  <!-- Cuerpo principal -->
+  <path
+    d="M256 52L108 112V228C108 336 172 422 256 470C340 422 404 336 404 228V112L256 52Z"
+    fill="#f88b01"
+  />
+
+  <!-- Sección superior más clara (como el emoji) -->
+  <rect x="80" y="0" width="352" height="188" clip-path="url(#shield-clip)" fill="#ffaa2e"/>
+
+  <!-- Línea divisoria horizontal -->
+  <rect x="80" y="183" width="352" height="6" clip-path="url(#shield-clip)" fill="#c96e00"/>
+</svg>

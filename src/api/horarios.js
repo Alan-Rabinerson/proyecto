@@ -1,19 +1,24 @@
 const _horarios = {
   'J4-Playoffs': {
-    label: 'Jornada 4 · Play-offs',
-    fecha: '24/05/2026',
+    label: 'Jornada 4 · Play-offs (resto)',
+    fecha: '29/05/2026',
     partidos: [
-      { local: 'Hestia Menorca', visitante: 'Leyma Coruña', hora: '19:00', pista: 'Pavelló Menorca · Mahón', serie: '2-1 Coruña' },
-      { local: 'Flexicar Fuenlabrada', visitante: 'Súper Agropal Palencia', hora: '19:00', pista: 'Pab. Fernando Martín · Madrid', serie: '2-1 Fuenlabrada' },
       { local: 'Inveready Gipuzkoa', visitante: 'Alimerka Oviedo', hora: '20:00', pista: 'Illunbe · San Sebastián', serie: '2-1 Oviedo' },
     ],
   },
   'J5-Playoffs': {
-    label: 'Jornada 5 · Play-offs',
-    fecha: '29/05/2026',
+    label: 'Semifinales · Play-offs',
+    fecha: '06/06/2026',
     partidos: [
-      { local: 'Leyma Coruña', visitante: 'Hestia Menorca', hora: 'TBD', pista: 'Por confirmar', serie: null },
-      { local: 'Por determinar', visitante: 'Por determinar', hora: 'TBD', pista: 'Por confirmar', serie: null },
+      { local: 'Movistar Estudiantes', visitante: 'Flexicar Fuenlabrada', hora: '20:15', pista: 'Coliseum · A Coruña', serie: 'SF1' },
+      { local: 'Leyma Coruña', visitante: 'Ganador QF4', hora: '17:30', pista: 'Coliseum · A Coruña', serie: 'SF2' },
+    ],
+  },
+   'J-6-Playoffs': {
+    label: 'Final · Play-offs',
+    fecha: '07/06/2026',
+    partidos: [
+      { local: 'Ganador SF1', visitante: 'Ganador SF2', hora: '19:00', pista: 'Coliseum · A Coruña', serie: 'Final' }
     ],
   },
   'J33': {

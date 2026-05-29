@@ -4,6 +4,9 @@ import Noticia from './pages/Noticia.jsx'
 import Bibliografia from './pages/Bibliografia.jsx'
 import Contact from './pages/Contact.jsx'
 import Admin from './pages/Admin.jsx'
+import Clasificacion from './pages/Clasificacion.jsx'
+import Equipos from './pages/Equipos.jsx'
+import DetallePartido from './pages/DetallePartido.jsx'
 import Navbar from './components/Navbar.jsx'
 import Footer from './components/Footer.jsx'
 
@@ -15,9 +18,12 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/noticias/:slug" element={<Noticia />} />
+          <Route path="/clasificacion" element={<Clasificacion />} />
+          <Route path="/equipos" element={<Equipos />} />
           <Route path="/bibliografia" element={<Bibliografia />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/admin" element={<Admin />} />
+          <Route path="/partidos/:id" element={<DetallePartido />} />
         </Routes>
       </main>
       <Footer />

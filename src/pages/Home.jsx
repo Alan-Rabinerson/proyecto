@@ -19,14 +19,14 @@ const PLAYOFFS_SERIES = [
     ronda: 'Cuartos de Final',
     equipoA: { nombre: 'Súper Agropal Palencia', siglas: 'PAL', clase: 'shield-pal', seed: 3 },
     equipoB: { nombre: 'Flexicar Fuenlabrada', siglas: 'FUE', clase: 'shield-fue', seed: 7 },
-    gA: 1, gB: 2, estado: 'en_curso',
+    gA: 1, gB: 3, estado: 'clasificado', clasificado: 'Flexicar Fuenlabrada',
   },
   {
     id: 'qf3',
     ronda: 'Cuartos de Final',
     equipoA: { nombre: 'Leyma Coruña', siglas: 'COR', clase: 'shield-cor', seed: 2 },
     equipoB: { nombre: 'Hestia Menorca', siglas: 'MEN', clase: 'shield-men', seed: 8 },
-    gA: 2, gB: 1, estado: 'en_curso',
+    gA: 3, gB: 1, estado: 'clasificado', clasificado: 'Leyma Coruña',
   },
   {
     id: 'qf4',
@@ -48,7 +48,7 @@ export default function PrimeraFebDemo() {
   const [noticias, setNoticias] = useState([])
   const [loadingNoticias, setLoadingNoticias] = useState(true)
 
-  const [jornadaResultados, setJornadaResultados] = useState('J3-Playoffs')
+  const [jornadaResultados, setJornadaResultados] = useState('J4-Playoffs')
   const [resultados, setResultados] = useState(null)
   const [loadingResultados, setLoadingResultados] = useState(true)
 
@@ -100,49 +100,52 @@ export default function PrimeraFebDemo() {
         </div>
 
         <div className="hero-panel">
-          <div className="panel-label">HOY · Play-offs J4 · 24/05/2026</div>
+          <div className="panel-label">RESULTADOS J4 · Play-offs · 24/05/2026</div>
 
-          <div className="live-card featured">
+          <Link to="/partidos/menorca-coruna-j3-2026" className="live-card featured">
             <div className="live-jornada">
-              Play-offs · J4 · Serie 2-1 Coruña
-              <span className="live-badge">HOY 19:00</span>
+              Play-offs · J4 · Cuartos de Final
+              <span className="live-badge">CLASIFICADO</span>
             </div>
-            <div className="match-row">
-              <span className="team-name">Hestia Menorca</span>
-              <div className="score-box score-box-muted">
-                <span className="score-box-time">19:00</span>
-              </div>
-              <span className="team-name away">Leyma Coruña</span>
-            </div>
-            <div className="match-time">Pavelló Menorca · Mahón</div>
-          </div>
-
-          <div className="live-card">
-            <div className="live-jornada">Play-offs · J3 · 22/05/2026</div>
             <div className="match-row">
               <span className="team-name">Hestia Menorca</span>
               <div className="score-box score-box-dim">
-                <span>85</span>
+                <span>76</span>
                 <span className="score-sep">–</span>
-                <span>82</span>
+                <span>87</span>
               </div>
               <span className="team-name away">Leyma Coruña</span>
             </div>
-            <div className="match-time">Finalizado · Serie 2-1 Coruña</div>
-          </div>
+            <div className="match-time">Coruña pasa a Semis · Serie 3-1</div>
+          </Link>
 
-          <div className="live-card">
-            <div className="live-jornada">
-              Play-offs · J4 · Serie 2-1 Fuenlabrada
-            </div>
+          <Link to="/partidos/menorca-coruna-j3-2026" className="live-card">
+            <div className="live-jornada">Play-offs · J4 · Cuartos de Final</div>
             <div className="match-row">
               <span className="team-name">Flexicar Fuenlabrada</span>
-              <div className="score-box score-box-muted">
-                <span className="score-box-time">19:00</span>
+              <div className="score-box score-box-dim">
+                <span>78</span>
+                <span className="score-sep">–</span>
+                <span>72</span>
               </div>
               <span className="team-name away">S. Agropal Palencia</span>
             </div>
-            <div className="match-time">HOY · Pab. Fernando Martín · Madrid</div>
+            <div className="match-time">Fuenlabrada pasa a Semis · Serie 3-1</div>
+          </Link>
+
+          <div className="live-card">
+            <div className="live-jornada">
+              Play-offs · J4 · Serie 2-1 Oviedo
+              <span className="live-badge">PRÓXIMO</span>
+            </div>
+            <div className="match-row">
+              <span className="team-name">Inveready Gipuzkoa</span>
+              <div className="score-box score-box-muted">
+                <span className="score-box-time">20:00</span>
+              </div>
+              <span className="team-name away">Alimerka Oviedo</span>
+            </div>
+            <div className="match-time">Illunbe · San Sebastián</div>
           </div>
         </div>
       </div>
@@ -150,20 +153,18 @@ export default function PrimeraFebDemo() {
       {/* TICKER */}
       <div className="ticker">
         <div className="ticker-track">
-          <span className="ticker-item">PLAY-OFFS J4 · HOY 19:00 — Hestia Menorca vs Leyma Coruña · Serie 2-1 Coruña</span>
-          <span className="ticker-item">PLAY-OFFS J4 · HOY 19:00 — Fuenlabrada vs S. Agropal Palencia · Serie 2-1 Fuenlabrada</span>
-          <span className="ticker-item">PLAY-OFFS J4 · HOY 20:00 — Inveready Gipuzkoa vs Alimerka Oviedo · Serie 2-1 Oviedo</span>
+          <span className="ticker-item">J4 Play-offs · Hestia Menorca 76 – 87 Leyma Coruña · CORUÑA PASA A SEMIS (3-1)</span>
+          <span className="ticker-item">J4 Play-offs · Flexicar Fuenlabrada 78 – 72 S. Agropal Palencia · FUENLABRADA PASA A SEMIS (3-1)</span>
+          <span className="ticker-item">PRÓXIMO · J4 Play-offs · 20:00 — Inveready Gipuzkoa vs Alimerka Oviedo · Serie 2-1 Oviedo</span>
+          <span className="ticker-item">SEMIFINALES · Movistar Estudiantes vs Flexicar Fuenlabrada · Fecha por confirmar</span>
+          <span className="ticker-item">SEMIFINALES · Leyma Coruña vs Ganador QF4 · Fecha por confirmar</span>
           <span className="ticker-item">J3 Play-offs · HLA Alicante 72 – 113 Movistar Estudiantes · Movistar pasa a semis (3-0)</span>
-          <span className="ticker-item">J3 Play-offs · Hestia Menorca 85 – 82 Leyma Coruña · FINAL</span>
-          <span className="ticker-item">J3 Play-offs · Fuenlabrada 88 – 81 S. Agropal Palencia · FINAL</span>
-          <span className="ticker-item">J3 Play-offs · Alimerka Oviedo 82 – 75 Inveready Gipuzkoa · FINAL</span>
-          <span className="ticker-item">PLAY-OFFS J4 · HOY 19:00 — Hestia Menorca vs Leyma Coruña · Serie 2-1 Coruña</span>
-          <span className="ticker-item">PLAY-OFFS J4 · HOY 19:00 — Fuenlabrada vs S. Agropal Palencia · Serie 2-1 Fuenlabrada</span>
-          <span className="ticker-item">PLAY-OFFS J4 · HOY 20:00 — Inveready Gipuzkoa vs Alimerka Oviedo · Serie 2-1 Oviedo</span>
+          <span className="ticker-item">J4 Play-offs · Hestia Menorca 76 – 87 Leyma Coruña · CORUÑA PASA A SEMIS (3-1)</span>
+          <span className="ticker-item">J4 Play-offs · Flexicar Fuenlabrada 78 – 72 S. Agropal Palencia · FUENLABRADA PASA A SEMIS (3-1)</span>
+          <span className="ticker-item">PRÓXIMO · J4 Play-offs · 20:00 — Inveready Gipuzkoa vs Alimerka Oviedo · Serie 2-1 Oviedo</span>
+          <span className="ticker-item">SEMIFINALES · Movistar Estudiantes vs Flexicar Fuenlabrada · Fecha por confirmar</span>
+          <span className="ticker-item">SEMIFINALES · Leyma Coruña vs Ganador QF4 · Fecha por confirmar</span>
           <span className="ticker-item">J3 Play-offs · HLA Alicante 72 – 113 Movistar Estudiantes · Movistar pasa a semis (3-0)</span>
-          <span className="ticker-item">J3 Play-offs · Hestia Menorca 85 – 82 Leyma Coruña · FINAL</span>
-          <span className="ticker-item">J3 Play-offs · Fuenlabrada 88 – 81 S. Agropal Palencia · FINAL</span>
-          <span className="ticker-item">J3 Play-offs · Alimerka Oviedo 82 – 75 Inveready Gipuzkoa · FINAL</span>
         </div>
       </div>
 
@@ -359,7 +360,7 @@ export default function PrimeraFebDemo() {
               resultados.partidos.map((p, i) => {
                 const localGana = p.ptsL > p.ptsV
                 return (
-                  <div className="partido-card" key={i}>
+                  <Link to="/partidos/menorca-coruna-j3-2026" className="partido-card" key={i}>
                     <div className="partido-meta">
                       <span className="partido-jornada">{resultados.label}</span>
                       <span className="partido-estado estado-finalizado">Final</span>
@@ -384,7 +385,7 @@ export default function PrimeraFebDemo() {
                       <span>{p.pista}</span>
                       <span>{p.hora}</span>
                     </div>
-                  </div>
+                  </Link>
                 )
               })
             )}
