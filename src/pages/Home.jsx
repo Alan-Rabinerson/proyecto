@@ -9,31 +9,27 @@ import { getHorarios, JORNADAS_HORARIOS } from '../api/horarios'
 const PLAYOFFS_SERIES = [
   {
     id: 'qf1',
-    ronda: 'Cuartos de Final',
-    equipoA: { nombre: 'Movistar Estudiantes', siglas: 'EST', clase: 'shield-est', seed: 2 },
-    equipoB: { nombre: 'HLA Alicante', siglas: 'ALI', clase: 'shield-ali', seed: 9 },
+    equipoA: { nombre: 'Movistar Estudiantes',   siglas: 'EST', clase: 'shield-est', seed: 2 },
+    equipoB: { nombre: 'HLA Alicante',           siglas: 'ALI', clase: 'shield-ali', seed: 9 },
     gA: 3, gB: 0, estado: 'clasificado', clasificado: 'Movistar Estudiantes',
   },
   {
     id: 'qf2',
-    ronda: 'Cuartos de Final',
     equipoA: { nombre: 'Súper Agropal Palencia', siglas: 'PAL', clase: 'shield-pal', seed: 3 },
-    equipoB: { nombre: 'Flexicar Fuenlabrada', siglas: 'FUE', clase: 'shield-fue', seed: 7 },
-    gA: 1, gB: 3, estado: 'clasificado', clasificado: 'Flexicar Fuenlabrada',
+    equipoB: { nombre: 'Flexicar Fuenlabrada',   siglas: 'FUE', clase: 'shield-fue', seed: 7 },
+    gA: 3, gB: 2, estado: 'clasificado', clasificado: 'Súper Agropal Palencia',
   },
   {
     id: 'qf3',
-    ronda: 'Cuartos de Final',
-    equipoA: { nombre: 'Leyma Coruña', siglas: 'COR', clase: 'shield-cor', seed: 2 },
-    equipoB: { nombre: 'Hestia Menorca', siglas: 'MEN', clase: 'shield-men', seed: 8 },
+    equipoA: { nombre: 'Leyma Coruña',           siglas: 'COR', clase: 'shield-cor', seed: 2 },
+    equipoB: { nombre: 'Hestia Menorca',         siglas: 'MEN', clase: 'shield-men', seed: 8 },
     gA: 3, gB: 1, estado: 'clasificado', clasificado: 'Leyma Coruña',
   },
   {
     id: 'qf4',
-    ronda: 'Cuartos de Final',
-    equipoA: { nombre: 'Inveready Gipuzkoa', siglas: 'GIP', clase: 'shield-gip', seed: 5 },
-    equipoB: { nombre: 'Alimerka Oviedo', siglas: 'OVI', clase: 'shield-ovi', seed: 6 },
-    gA: 1, gB: 2, estado: 'en_curso',
+    equipoA: { nombre: 'Inveready Gipuzkoa',     siglas: 'GIP', clase: 'shield-gip', seed: 5 },
+    equipoB: { nombre: 'Alimerka Oviedo',        siglas: 'OVI', clase: 'shield-ovi', seed: 6 },
+    gA: 1, gB: 3, estado: 'clasificado', clasificado: 'Alimerka Oviedo',
   },
 ]
 
@@ -82,7 +78,7 @@ export default function PrimeraFebDemo() {
         <div className="hero-grid-lines"></div>
 
         <div className="hero-content">
-          <div className="hero-badge">Play-offs 2025/26 · Cuartos de Final</div>
+          <div className="hero-badge">Play-offs 2025/26 - Final Four</div>
           <h1 className="hero-title">
             La segunda<br />
             <em>gran liga</em><br />
@@ -96,16 +92,33 @@ export default function PrimeraFebDemo() {
           <div className="hero-actions">
             <a href="#resultados" className="btn-primary">Ver resultados</a>
             <a href="#clasificacion" className="btn-ghost">Clasificación</a>
+            <a href="#noticias" className="btn-ghost">Noticias</a>
           </div>
         </div>
 
         <div className="hero-panel">
-          <div className="panel-label">RESULTADOS J4 · Play-offs · 24/05/2026</div>
+          <div className="panel-label">RESULTADOS J4 - Play-offs - 24/05/2026</div>
+
+          <div className="live-card">
+            <div className="live-jornada featured">
+              SEMIFINALES - Play-offs - Próximos partidos
+            </div>
+            <div className="match-row">
+              <span className="team-name">Movistar Estudiantes</span>
+              <div className="score-box score-box-dim">
+                <span>?</span>
+                <span className="score-sep">–</span>
+                <span>?</span>
+              </div>
+              <span className="team-name away">Alimerka Oviedo</span>
+            </div>
+            <div className="match-time">6 Jun - 17:30 - Coliseum A Coruña</div>
+          </div>
 
           <Link to="/partidos/menorca-coruna-j3-2026" className="live-card featured">
-            <div className="live-jornada">
-              Play-offs · J4 · Cuartos de Final
+            <div className="live-jornada flex flex-row-reverse">
               <span className="live-badge">CLASIFICADO</span>
+              <span className="live-jornada-text">Play-offs - J4 - Cuartos de Final</span>
             </div>
             <div className="match-row">
               <span className="team-name">Hestia Menorca</span>
@@ -116,55 +129,42 @@ export default function PrimeraFebDemo() {
               </div>
               <span className="team-name away">Leyma Coruña</span>
             </div>
-            <div className="match-time">Coruña pasa a Semis · Serie 3-1</div>
+            <div className="match-time">Coruña pasa a Semis - Serie 3-1</div>
           </Link>
 
-          <Link to="/partidos/menorca-coruna-j3-2026" className="live-card">
-            <div className="live-jornada">Play-offs · J4 · Cuartos de Final</div>
-            <div className="match-row">
-              <span className="team-name">Flexicar Fuenlabrada</span>
-              <div className="score-box score-box-dim">
-                <span>78</span>
-                <span className="score-sep">–</span>
-                <span>72</span>
-              </div>
-              <span className="team-name away">S. Agropal Palencia</span>
-            </div>
-            <div className="match-time">Fuenlabrada pasa a Semis · Serie 3-1</div>
-          </Link>
-
-          <div className="live-card">
+          <Link to="/partidos/menorca-coruna-j3-2026" className="live-card featured">
             <div className="live-jornada">
-              Play-offs · J4 · Serie 2-1 Oviedo
-              <span className="live-badge">PRÓXIMO</span>
-            </div>
-            <div className="match-row">
-              <span className="team-name">Inveready Gipuzkoa</span>
-              <div className="score-box score-box-muted">
-                <span className="score-box-time">20:00</span>
+              RESULTADOS J5 - Play-offs - 29/05/2026
+              <span className="live-badge">CLASIFICADO</span>
               </div>
-              <span className="team-name away">Alimerka Oviedo</span>
+            <div className="match-row">
+              <span className="team-name">S. Agropal Palencia</span>
+              <div className="score-box score-box-dim">
+                <span>76</span>
+                <span className="score-sep">–</span>
+                <span>51</span>
+              </div>
+              <span className="team-name away">Flexicar Fuenlabrada</span>
             </div>
-            <div className="match-time">Illunbe · San Sebastián</div>
-          </div>
+            <div className="match-time">Fuenlabrada pasa a Semis - Serie 3-1</div>
+          </Link>
         </div>
       </div>
 
       {/* TICKER */}
       <div className="ticker">
         <div className="ticker-track">
-          <span className="ticker-item">J4 Play-offs · Hestia Menorca 76 – 87 Leyma Coruña · CORUÑA PASA A SEMIS (3-1)</span>
-          <span className="ticker-item">J4 Play-offs · Flexicar Fuenlabrada 78 – 72 S. Agropal Palencia · FUENLABRADA PASA A SEMIS (3-1)</span>
-          <span className="ticker-item">PRÓXIMO · J4 Play-offs · 20:00 — Inveready Gipuzkoa vs Alimerka Oviedo · Serie 2-1 Oviedo</span>
-          <span className="ticker-item">SEMIFINALES · Movistar Estudiantes vs Flexicar Fuenlabrada · Fecha por confirmar</span>
-          <span className="ticker-item">SEMIFINALES · Leyma Coruña vs Ganador QF4 · Fecha por confirmar</span>
-          <span className="ticker-item">J3 Play-offs · HLA Alicante 72 – 113 Movistar Estudiantes · Movistar pasa a semis (3-0)</span>
-          <span className="ticker-item">J4 Play-offs · Hestia Menorca 76 – 87 Leyma Coruña · CORUÑA PASA A SEMIS (3-1)</span>
-          <span className="ticker-item">J4 Play-offs · Flexicar Fuenlabrada 78 – 72 S. Agropal Palencia · FUENLABRADA PASA A SEMIS (3-1)</span>
-          <span className="ticker-item">PRÓXIMO · J4 Play-offs · 20:00 — Inveready Gipuzkoa vs Alimerka Oviedo · Serie 2-1 Oviedo</span>
-          <span className="ticker-item">SEMIFINALES · Movistar Estudiantes vs Flexicar Fuenlabrada · Fecha por confirmar</span>
-          <span className="ticker-item">SEMIFINALES · Leyma Coruña vs Ganador QF4 · Fecha por confirmar</span>
-          <span className="ticker-item">J3 Play-offs · HLA Alicante 72 – 113 Movistar Estudiantes · Movistar pasa a semis (3-0)</span>
+          <span className="ticker-item">J3 Play-offs - HLA Alicante 72 – 113 Movistar Estudiantes - Movistar pasa a semis (3-0)</span>
+          <span className="ticker-item">J4 Play-offs - Hestia Menorca 76 – 87 Leyma Coruña - CORUÑA PASA A SEMIS (3-1)</span>
+          <span className="ticker-item">J5 Play-offs - Agropal Palencia 76 – 51 S. Flexicar Fuenlabrada - Palencia PASA A SEMIS (3-2)</span>
+          <span className="ticker-item">SEMIFINALES - Movistar Estudiantes vs Alimerka Oviedo - 6 Jun 17:30</span>
+          <span className="ticker-item">SEMIFINALES - Leyma Coruña vs Súper Agropal Palencia - 6 Jun 20:15</span>
+          <span className="ticker-item">J3 Play-offs - HLA Alicante 72 – 113 Movistar Estudiantes - Movistar pasa a semis (3-0)</span>
+          <span className="ticker-item">J3 Play-offs - Almerika Oviedo 82 – 75 Inveready Gipuzkoa - Oviedo pasa a semis (3-0)</span>
+          <span className="ticker-item">J4 Play-offs - Hestia Menorca 76 – 87 Leyma Coruña - CORUÑA PASA A SEMIS (3-1)</span>
+          <span className="ticker-item">J5 Play-offs - Agropal Palencia 76 – 51 S. Flexicar Fuenlabrada - Palencia PASA A SEMIS (3-2)</span>
+          <span className="ticker-item">SEMIFINALES - Movistar Estudiantes vs Alimerka Oviedo - 6 Jun 17:30</span>
+          <span className="ticker-item">SEMIFINALES - Leyma Coruña vs Súper Agropal Palencia - 6 Jun 20:15</span>
         </div>
       </div>
 
@@ -196,7 +196,7 @@ export default function PrimeraFebDemo() {
           <div className="section-header">
             <div>
               <h2 className="section-title">Clasifi<span>cación</span></h2>
-              <p className="section-sub">Temporada 2025/26 · Actualizado tras J.32</p>
+              <p className="section-sub">Temporada 2025/26 - Actualizado tras J.34</p>
             </div>
             <div className="clasificacion-tabs">
               <button
@@ -213,7 +213,7 @@ export default function PrimeraFebDemo() {
               </button>
             </div>
           </div>
-
+          {/* añadir link*/}
           {vistaClasificacion === 'tabla' ? (
             <div className="tabla-wrapper">
               <table>
@@ -278,7 +278,7 @@ export default function PrimeraFebDemo() {
             </div>
           ) : (
             <div className="playoffs-bracket">
-              <div className="playoffs-ronda-titulo">Cuartos de Final · Al mejor de 5</div>
+              <div className="playoffs-ronda-titulo">Cuartos de Final - Al mejor de 5</div>
               <div className="playoffs-grid">
                 {PLAYOFFS_SERIES.map((serie) => (
                   <div key={serie.id} className={`playoff-serie${serie.estado === 'clasificado' ? ' clasificado' : ''}`}>
@@ -310,8 +310,8 @@ export default function PrimeraFebDemo() {
                 <div className="proxima-ronda">
                   <div className="proxima-ronda-titulo">Semifinales</div>
                   <div className="proxima-ronda-cruces">
-                    <div className="cruce-item">Ganador QF1 <span>vs</span> Ganador QF2</div>
-                    <div className="cruce-item">Ganador QF3 <span>vs</span> Ganador QF4</div>
+                    <div className="cruce-item">Movistar Estudiantes <span>vs</span>Alimerka Oviedo</div>
+                    <div className="cruce-item">Leyma Coruña <span>vs</span> Súper Agropal Palencia </div>
                   </div>
                 </div>
                 <div className="proxima-ronda">
@@ -431,7 +431,7 @@ export default function PrimeraFebDemo() {
                     <span className="partido-estado estado-proximo">Próximo</span>
                   </div>
                   {p.serie && (
-                    <div className="partido-serie-estado">Serie · {p.serie}</div>
+                    <div className="partido-serie-estado">Serie - {p.serie}</div>
                   )}
                   <div className="partido-teams">
                     <div className="partido-team">
@@ -454,33 +454,6 @@ export default function PrimeraFebDemo() {
                     <span>{p.hora}</span>
                   </div>
                 </div>
-              ))
-            )}
-          </div>
-        </div>
-      </section>
-
-      {/* EQUIPOS */}
-      <section id="equipos" className="equipos-section">
-        <div className="container">
-          <div className="section-header">
-            <div>
-              <h2 className="section-title">Los <span>Equipos</span></h2>
-              <p className="section-sub">17 equipos · Temporada 2025/26</p>
-            </div>
-            <a href="#" className="see-all">Todos los equipos</a>
-          </div>
-          <div className="equipos-scroll">
-            {loadingEquipos ? (
-              <div style={{ gridColumn: '1 / -1', textAlign: 'center', padding: '1.5rem', opacity: 0.5 }}>
-                Cargando equipos…
-              </div>
-            ) : (
-              equipos.map((equipo) => (
-                <a href="#" key={equipo.id} className="equipo-card">
-                  <div className={`equipo-shield shield-${equipo.id}`}>{equipo.siglas}</div>
-                  <span className="equipo-name">{equipo.nombre}</span>
-                </a>
               ))
             )}
           </div>
@@ -546,6 +519,34 @@ export default function PrimeraFebDemo() {
           </div>
         </div>
       </section>
+
+      {/* EQUIPOS */}
+      <section id="equipos" className="equipos-section">
+        <div className="container">
+          <div className="section-header">
+            <div>
+              <h2 className="section-title">Los <span>Equipos</span></h2>
+              <p className="section-sub">17 equipos - Temporada 2025/26</p>
+            </div>
+            <a href="#" className="see-all">Todos los equipos</a>
+          </div>
+          <div className="equipos-scroll">
+            {loadingEquipos ? (
+              <div style={{ gridColumn: '1 / -1', textAlign: 'center', padding: '1.5rem', opacity: 0.5 }}>
+                Cargando equipos…
+              </div>
+            ) : (
+              equipos.map((equipo) => (
+                <a href="#" key={equipo.id} className="equipo-card">
+                  <div className={`equipo-shield shield-${equipo.id}`}>{equipo.siglas}</div>
+                  <span className="equipo-name">{equipo.nombre}</span>
+                </a>
+              ))
+            )}
+          </div>
+        </div>
+      </section>
+
     </main>
   )
 }

@@ -56,7 +56,7 @@ export default function Equipos() {
       <div className="equipos-hero">
         <div className="equipos-hero-bg" />
         <div className="container equipos-hero-inner">
-          <div className="equipos-hero-badge">Temporada 2025/26 · 17 equipos</div>
+          <div className="equipos-hero-badge">Temporada 2025/26 - 17 equipos</div>
           <h1 className="equipos-hero-title">
             Equipos <span>Primera FEB</span>
           </h1>
@@ -206,7 +206,7 @@ function EquipoCard({ equipo }) {
             <path d="M8 4.5V8l2.5 2.5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/>
           </svg>
           <span className="equipo-detail-row-label">Partido en casa</span>
-          <span className="equipo-detail-row-value">{diaPartido} · {horaPartido}</span>
+          <span className="equipo-detail-row-value">{diaPartido} - {horaPartido}</span>
         </div>
       </div>
 

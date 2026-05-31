@@ -5,6 +5,7 @@ const navItems = [
   { to: '/', label: 'Inicio', end: true },
   { to: '/clasificacion', label: 'Clasificación' },
   { to: '/equipos', label: 'Equipos' },
+  { to: '/noticias', label: 'Noticias' },
   { to: '/contact', label: 'Contacto' },
 ]
 

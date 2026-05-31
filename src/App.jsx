@@ -6,6 +6,7 @@ import Contact from './pages/Contact.jsx'
 import Admin from './pages/Admin.jsx'
 import Clasificacion from './pages/Clasificacion.jsx'
 import Equipos from './pages/Equipos.jsx'
+import Noticias from './pages/Noticias.jsx'
 import DetallePartido from './pages/DetallePartido.jsx'
 import Navbar from './components/Navbar.jsx'
 import Footer from './components/Footer.jsx'
@@ -20,6 +21,7 @@ export default function App() {
           <Route path="/noticias/:slug" element={<Noticia />} />
           <Route path="/clasificacion" element={<Clasificacion />} />
           <Route path="/equipos" element={<Equipos />} />
+          <Route path="/noticias" element={<Noticias />} />
           <Route path="/bibliografia" element={<Bibliografia />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/admin" element={<Admin />} />

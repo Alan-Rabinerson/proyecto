@@ -3,8 +3,8 @@ import { Link } from 'react-router-dom'
 
 // ── Datos estáticos del partido ─────────────────────────────
 const PARTIDO = {
-  jornada:     'Cuartos de Final · Jornada 3',
-  competicion: 'Primera FEB · Play-offs 2025/26',
+  jornada:     'Cuartos de Final - Jornada 3',
+  competicion: 'Primera FEB - Play-offs 2025/26',
   fecha:       '22 de mayo de 2026',
   hora:        '20:30h',
   local: { nombre: 'Hestia Menorca', siglas: 'MEN', shield: 'shield-men' },
@@ -19,7 +19,7 @@ const PARTIDO = {
     { label: '4ºC', L: 20, V: 21 },
     { label: 'PR',  L: 11, V:  8 },
   ],
-  arbitros: 'Zafra Guerra, F.J. · Ibáñez García, F. · Adán Rodríguez, C.',
+  arbitros: 'Zafra Guerra, F.J. - Ibáñez García, F. - Adán Rodríguez, C.',
   campo:    'Pavelló Menorca – Mahón (Illes Balears)',
 
   // Estadísticas individuales – Hestia Menorca
@@ -235,7 +235,7 @@ export default function DetallePartido() {
             </div>
 
             <div className="pdetalle-score-center">
-              <div className="pdetalle-score-meta">{PARTIDO.jornada} · {PARTIDO.fecha}</div>
+              <div className="pdetalle-score-meta">{PARTIDO.jornada} - {PARTIDO.fecha}</div>
               <div className="pdetalle-score-nums">
                 <span className="pdetalle-score-local">{scoreL}</span>
                 <span className="pdetalle-score-sep">—</span>
@@ -331,7 +331,7 @@ export default function DetallePartido() {
           <div className="section-header">
             <div>
               <div className="section-title">Estadísticas <span>del partido</span></div>
-              <div className="section-sub">Comparativa de equipos · Final con prórroga</div>
+              <div className="section-sub">Comparativa de equipos - Final con prórroga</div>
             </div>
           </div>
 
@@ -371,7 +371,7 @@ export default function DetallePartido() {
           <div className="section-header">
             <div>
               <div className="section-title">Estadísticas <span>individuales</span></div>
-              <div className="section-sub">Box score por jugador · ■ = titular</div>
+              <div className="section-sub">Box score por jugador - ■ = titular</div>
             </div>
           </div>
 
@@ -413,7 +413,7 @@ export default function DetallePartido() {
               Titular
             </span>
             <span className="table-legend-item clasi-legend-abbr">
-              PT=Puntos · T2/T3=Tiros de campo · TL=Tiros libres · RO/RD/RT=Rebotes · AS=Asistencias · BR=Robos · BP=Pérdidas · TF=Tapones · FC/FR=Faltas · VA=Valoración
+              PT=Puntos - T2/T3=Tiros de campo - TL=Tiros libres - RO/RD/RT=Rebotes - AS=Asistencias - BR=Robos - BP=Pérdidas - TF=Tapones - FC/FR=Faltas - VA=Valoración
             </span>
           </div>
         </div>

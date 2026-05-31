@@ -52,7 +52,7 @@ const PLAYOFFS_SERIES = [
     id: 'qf2',
     equipoA: { nombre: 'Súper Agropal Palencia', siglas: 'PAL', clase: 'shield-pal', seed: 3 },
     equipoB: { nombre: 'Flexicar Fuenlabrada',   siglas: 'FUE', clase: 'shield-fue', seed: 7 },
-    gA: 1, gB: 3, estado: 'clasificado', clasificado: 'Flexicar Fuenlabrada',
+    gA: 3, gB: 2, estado: 'clasificado', clasificado: 'Súper Agropal Palencia',
   },
   {
     id: 'qf3',
@@ -64,54 +64,67 @@ const PLAYOFFS_SERIES = [
     id: 'qf4',
     equipoA: { nombre: 'Inveready Gipuzkoa',     siglas: 'GIP', clase: 'shield-gip', seed: 5 },
     equipoB: { nombre: 'Alimerka Oviedo',        siglas: 'OVI', clase: 'shield-ovi', seed: 6 },
-    gA: 1, gB: 2, estado: 'en_curso',
+    gA: 1, gB: 3, estado: 'clasificado', clasificado: 'Alimerka Oviedo',
   },
 ]
 
 const HISTORIAL = [
   {
-    jornada: 'J1 · 14 May',
+    jornada: 'Cuartos J1 - 14 May',
     resultados: [
       { local: 'EST', vis: 'ALI', pL: 92,  pV: 78  },
       { local: 'PAL', vis: 'FUE', pL: 91,  pV: 78  },
       { local: 'COR', vis: 'MEN', pL: 94,  pV: 71  },
-      { local: 'GIP', vis: 'OVI', pL: 82,  pV: 78  },
+      { local: 'GIP', vis: 'OVI', pL: 79,  pV: 93  },
     ],
   },
   {
-    jornada: 'J2 · 17 May',
+    jornada: 'Cuartos J2 - 17 May',
     resultados: [
-      { local: 'ALI', vis: 'EST', pL: 71,  pV: 85  },
-      { local: 'FUE', vis: 'PAL', pL: 85,  pV: 80  },
-      { local: 'MEN', vis: 'COR', pL: 76,  pV: 88  },
-      { local: 'OVI', vis: 'GIP', pL: 91,  pV: 84  },
+      { local: 'EST', vis: 'ALI', pL: 74,  pV: 67  },
+      { local: 'PAL', vis: 'FUE', pL: 83,  pV: 79  },
+      { local: 'COR', vis: 'MEN', pL: 81,  pV: 76  },
+      { local: 'GIP', vis: 'OVI', pL: 75,  pV: 83  },
     ],
   },
   {
-    jornada: 'J3 · 22 May',
+    jornada: 'Cuartos J3 - 22 May',
     resultados: [
       { local: 'ALI', vis: 'EST', pL: 72,  pV: 113, clasificado: 'EST' },
-      { local: 'OVI', vis: 'GIP', pL: 82,  pV: 75  },
+      { local: 'OVI', vis: 'GIP', pL: 82,  pV: 75  , clasificado: 'OVI' },
       { local: 'MEN', vis: 'COR', pL: 85,  pV: 82  },
       { local: 'FUE', vis: 'PAL', pL: 88,  pV: 81  },
     ],
   },
   {
-    jornada: 'J4 · 24 May',
+    jornada: 'Cuartos J4 - 24 May',
     resultados: [
       { local: 'MEN', vis: 'COR', pL: 76,  pV: 87, clasificado: 'COR' },
-      { local: 'FUE', vis: 'PAL', pL: 78,  pV: 72, clasificado: 'FUE' },
-      { local: 'GIP', vis: 'OVI', hora: '20:00' },
+      { local: 'FUE', vis: 'PAL', pL: 78,  pV: 72 },
     ],
   },
   {
-    jornada: 'J5 · Por conf.',
-    esCurrent: true,
+    jornada: 'Cuartos J5 - 29 May',
     resultados: [
-      { local: 'EST', vis: 'FUE', hora: 'TBD' },
-      { local: 'COR', vis: 'G.QF4', hora: 'TBD' },
+      { local: 'PAL', vis: 'FUE', pL: 76 , pV:51, clasificado: 'PAL' },
     ],
   },
+  {
+    jornada: 'Final-Four Semifinal - 6 Jun',
+    esCurrent: true,
+    resultados: [
+      { local: 'COR', vis: 'PAL', hora: '17:30' },
+      { local: 'EST', vis: 'OVI', hora: '20:15' }
+    ],
+  },
+  {
+    jornada: 'Final-Four Final - 7 Jun',
+    esCurrent: true,
+    resultados: [
+      { local: 'GSF1', vis: 'GSF2', hora: '19:00' },
+    ],
+  }
+
 ]
 
 function SortTh({ col, label, active, dir, onSort }) {
@@ -198,9 +211,9 @@ export default function Clasificacion() {
       <div className="clasi-hero">
         <div className="clasi-hero-bg" />
         <div className="container clasi-hero-inner">
-          <div className="clasi-hero-badge">Temporada 2025/26 · Liga Regular finalizada</div>
+          <div className="clasi-hero-badge">Temporada 2025/26 - Liga Regular finalizada</div>
           <h1 className="clasi-hero-title">Clasificación <span>Primera FEB</span></h1>
-          <p className="clasi-hero-sub">17 equipos · 34 jornadas · Play-offs en curso · Cuartos de Final (J4) · 24/05/2026</p>
+          <p className="clasi-hero-sub">17 equipos - 34 jornadas - Play-offs en curso - Cuartos de Final (J4) - 24/05/2026</p>
           <div className="clasi-vista-tabs">
             <button
               className={`clasi-vista-tab${vista === 'tabla' ? ' active' : ''}`}
@@ -366,7 +379,7 @@ export default function Clasificacion() {
                 </span>
                 {verMas && (
                   <span className="table-legend-item clasi-legend-abbr">
-                    PPP: Puntos por partido · %V: % victorias · Local/Visit.: récord en casa/fuera
+                    PPP: Puntos por partido - %V: % victorias - Local/Visit.: récord en casa/fuera
                   </span>
                 )}
               </div>
@@ -382,7 +395,7 @@ export default function Clasificacion() {
               <div className="bracket-ronda">
                 <div className="bracket-ronda-header">
                   <div className="bracket-ronda-titulo">Cuartos de Final</div>
-                  <div className="bracket-ronda-sub">Al mejor de 5 partidos · 14–25 mayo 2026</div>
+                  <div className="bracket-ronda-sub">Al mejor de 5 partidos - 14–25 mayo 2026</div>
                 </div>
                 <div className="brackets-grid">
                   {PLAYOFFS_SERIES.map(serie => (
@@ -392,7 +405,7 @@ export default function Clasificacion() {
                     >
                       <div className="bracket-serie-badges">
                         {serie.estado === 'clasificado' && <span className="bracket-badge clasificado-badge">Clasificado</span>}
-                        {serie.estado === 'en_curso'    && <span className="bracket-badge en-curso-badge">En curso · J4</span>}
+                        {serie.estado === 'en_curso'    && <span className="bracket-badge en-curso-badge">En curso - J4</span>}
                       </div>
                       <BracketEquipo equipo={serie.equipoA} victorias={serie.gA} esLider={serie.gA > serie.gB} />
                       <div className="bracket-vs">vs</div>
@@ -409,12 +422,12 @@ export default function Clasificacion() {
               <div className="bracket-ronda">
                 <div className="bracket-ronda-header">
                   <div className="bracket-ronda-titulo">Semifinales</div>
-                  <div className="bracket-ronda-sub">Al mejor de 5 partidos · Por definir</div>
+                  <div className="bracket-ronda-sub">Al mejor de 5 partidos - Por definir</div>
                 </div>
                 <div className="brackets-grid brackets-grid-2">
                   {[
-                    { id: 'sf1', a: 'Movistar Estudiantes', b: 'Flexicar Fuenlabrada', nota: 'EST (3-0) vs FUE (3-1)' },
-                    { id: 'sf2', a: 'Leyma Coruña',         b: 'Ganador QF4',         nota: 'COR clasificado · QF4 en curso' },
+                  { id: 'sf1', a: 'Movistar Estudiantes', b: 'Alimerika Oviedo', nota: 'EST (3-0) vs OVI (3-0)' },
+                    { id: 'sf2', a: 'Leyma Coruña',         b: 'Súper Agropal Palencia', nota: 'COR (3-1) vs PAL (3-2)' },
                   ].map(sf => (
                     <div key={sf.id} className="bracket-serie pendiente">
                       <div className="bracket-serie-badges">
@@ -433,7 +446,7 @@ export default function Clasificacion() {
               <div className="bracket-ronda">
                 <div className="bracket-ronda-header">
                   <div className="bracket-ronda-titulo">Final</div>
-                  <div className="bracket-ronda-sub">Al mejor de 5 partidos · Por definir</div>
+                  <div className="bracket-ronda-sub">Al mejor de 5 partidos - Por definir</div>
                 </div>
                 <div className="brackets-grid brackets-grid-1">
                   <div className="bracket-serie pendiente bracket-final">
@@ -451,7 +464,7 @@ export default function Clasificacion() {
 
             {/* Historial jornadas */}
             <div className="clasi-historial">
-              <h3 className="clasi-historial-titulo">Resultados por Jornada · Cuartos de Final</h3>
+              <h3 className="clasi-historial-titulo">Resultados por Jornada - Cuartos de Final</h3>
               <div className="clasi-historial-grid">
                 {HISTORIAL.map((j, i) => (
                   <div key={i} className={`historial-col${j.esCurrent ? ' current' : ''}`}>
