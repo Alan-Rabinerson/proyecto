@@ -1,4 +1,5 @@
 import { useEffect, useState, useMemo } from 'react'
+import { Link } from 'react-router-dom'
 import { getEquipos } from '../api/equipos'
 
 const COMUNIDADES = [
@@ -172,7 +173,7 @@ function EquipoCard({ equipo }) {
   const { id, siglas, nombre, ciudad, comunidad, pavellon, web, diaPartido, horaPartido } = equipo
 
   return (
-    <div className="equipo-detail-card">
+    <Link to={`/equipos/${id}`} className="equipo-detail-card" style={{ cursor: 'pointer', textDecoration: 'none', color: 'inherit' }}>
       <div className="equipo-detail-top">
         <div className={`team-shield equipo-detail-shield shield-${id}`}>
           {siglas}
@@ -228,6 +229,6 @@ function EquipoCard({ equipo }) {
           <span className="equipo-web-btn disabled">Sin web oficial</span>
         )}
       </div>
-    </div>
+    </Link>
   )
 }

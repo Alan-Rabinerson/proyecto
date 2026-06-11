@@ -6,6 +6,21 @@ import { getNoticias } from '../api/noticias'
 import { getResultados, JORNADAS_RESULTADOS } from '../api/resultados'
 import { getHorarios, JORNADAS_HORARIOS } from '../api/horarios'
 
+const SEMIFINALES_SERIES = [
+  {
+    id: 'sf1',
+    equipoA: { nombre: 'Movistar Estudiantes', siglas: 'EST', clase: 'shield-est', seed: 4 },
+    equipoB: { nombre: 'Alimerka Oviedo',      siglas: 'OVI', clase: 'shield-ovi', seed: 6 },
+    gA: 1, gB: 0, estado: 'clasificado', clasificado: 'Movistar Estudiantes',
+  },
+  {
+    id: 'sf2',
+    equipoA: { nombre: 'Leyma Coruña',           siglas: 'COR', clase: 'shield-cor', seed: 2 },
+    equipoB: { nombre: 'Súper Agropal Palencia', siglas: 'PAL', clase: 'shield-pal', seed: 3 },
+    gA: 1, gB: 0, estado: 'clasificado', clasificado: 'Leyma Coruña',
+  },
+]
+
 const PLAYOFFS_SERIES = [
   {
     id: 'qf1',
@@ -48,7 +63,7 @@ export default function PrimeraFebDemo() {
   const [resultados, setResultados] = useState(null)
   const [loadingResultados, setLoadingResultados] = useState(true)
 
-  const [jornadaHorarios, setJornadaHorarios] = useState('J4-Playoffs')
+  const [jornadaHorarios, setJornadaHorarios] = useState('J5-Playoffs')
   const [horarios, setHorarios] = useState(null)
   const [loadingHorarios, setLoadingHorarios] = useState(true)
 
@@ -97,56 +112,57 @@ export default function PrimeraFebDemo() {
         </div>
 
         <div className="hero-panel">
-          <div className="panel-label">RESULTADOS J4 - Play-offs - 24/05/2026</div>
+          <div className="panel-label">FINAL FOUR - Play-offs - 06-07/06/2026</div>
 
           <div className="live-card">
-            <div className="live-jornada featured">
-              SEMIFINALES - Play-offs - Próximos partidos
+            <div className="live-jornada flex flex-row-reverse">
+              <span className="live-badge">CLASIFICADO</span>
+              <span className="live-jornada-text">Final Four · Semifinal · 06/06/2026</span>
+            </div>
+            <div className="match-row">
+              <span className="team-name">Leyma Coruña</span>
+              <div className="score-box score-box-dim">
+                <span>92</span>
+                <span className="score-sep">–</span>
+                <span>81</span>
+              </div>
+              <span className="team-name away">S. Agropal Palencia</span>
+            </div>
+            <div className="match-time">Coruña pasa a la Final</div>
+          </div>
+
+          <div className="live-card">
+            <div className="live-jornada flex flex-row-reverse">
+              <span className="live-badge">CLASIFICADO</span>
+              <span className="live-jornada-text">Final Four · Semifinal · 06/06/2026</span>
             </div>
             <div className="match-row">
               <span className="team-name">Movistar Estudiantes</span>
               <div className="score-box score-box-dim">
-                <span>?</span>
+                <span>79</span>
                 <span className="score-sep">–</span>
-                <span>?</span>
+                <span>71</span>
               </div>
               <span className="team-name away">Alimerka Oviedo</span>
             </div>
-            <div className="match-time">6 Jun - 17:30 - Coliseum A Coruña</div>
+            <div className="match-time">Estudiantes pasa a la Final</div>
           </div>
 
-          <Link to="/partidos/menorca-coruna-j3-2026" className="live-card featured">
+          <Link to="/partidos/final4-final-2026" className="live-card featured">
             <div className="live-jornada flex flex-row-reverse">
-              <span className="live-badge">CLASIFICADO</span>
-              <span className="live-jornada-text">Play-offs - J4 - Cuartos de Final</span>
+              <span className="live-badge">CAMPEÓN</span>
+              <span className="live-jornada-text">Final Four · Final · 07/06/2026</span>
             </div>
             <div className="match-row">
-              <span className="team-name">Hestia Menorca</span>
+              <span className="team-name">Movistar Estudiantes</span>
               <div className="score-box score-box-dim">
-                <span>76</span>
+                <span>97</span>
                 <span className="score-sep">–</span>
-                <span>87</span>
+                <span>100</span>
               </div>
               <span className="team-name away">Leyma Coruña</span>
             </div>
-            <div className="match-time">Coruña pasa a Semis - Serie 3-1</div>
-          </Link>
-
-          <Link to="/partidos/menorca-coruna-j3-2026" className="live-card featured">
-            <div className="live-jornada">
-              RESULTADOS J5 - Play-offs - 29/05/2026
-              <span className="live-badge">CLASIFICADO</span>
-              </div>
-            <div className="match-row">
-              <span className="team-name">S. Agropal Palencia</span>
-              <div className="score-box score-box-dim">
-                <span>76</span>
-                <span className="score-sep">–</span>
-                <span>51</span>
-              </div>
-              <span className="team-name away">Flexicar Fuenlabrada</span>
-            </div>
-            <div className="match-time">Fuenlabrada pasa a Semis - Serie 3-1</div>
+            <div className="match-time">¡Leyma Coruña asciende a la ACB! · MVP: Jorgensen</div>
           </Link>
         </div>
       </div>
@@ -154,17 +170,14 @@ export default function PrimeraFebDemo() {
       {/* TICKER */}
       <div className="ticker">
         <div className="ticker-track">
-          <span className="ticker-item">J3 Play-offs - HLA Alicante 72 – 113 Movistar Estudiantes - Movistar pasa a semis (3-0)</span>
-          <span className="ticker-item">J4 Play-offs - Hestia Menorca 76 – 87 Leyma Coruña - CORUÑA PASA A SEMIS (3-1)</span>
-          <span className="ticker-item">J5 Play-offs - Agropal Palencia 76 – 51 S. Flexicar Fuenlabrada - Palencia PASA A SEMIS (3-2)</span>
-          <span className="ticker-item">SEMIFINALES - Movistar Estudiantes vs Alimerka Oviedo - 6 Jun 17:30</span>
-          <span className="ticker-item">SEMIFINALES - Leyma Coruña vs Súper Agropal Palencia - 6 Jun 20:15</span>
-          <span className="ticker-item">J3 Play-offs - HLA Alicante 72 – 113 Movistar Estudiantes - Movistar pasa a semis (3-0)</span>
-          <span className="ticker-item">J3 Play-offs - Almerika Oviedo 82 – 75 Inveready Gipuzkoa - Oviedo pasa a semis (3-0)</span>
-          <span className="ticker-item">J4 Play-offs - Hestia Menorca 76 – 87 Leyma Coruña - CORUÑA PASA A SEMIS (3-1)</span>
-          <span className="ticker-item">J5 Play-offs - Agropal Palencia 76 – 51 S. Flexicar Fuenlabrada - Palencia PASA A SEMIS (3-2)</span>
-          <span className="ticker-item">SEMIFINALES - Movistar Estudiantes vs Alimerka Oviedo - 6 Jun 17:30</span>
-          <span className="ticker-item">SEMIFINALES - Leyma Coruña vs Súper Agropal Palencia - 6 Jun 20:15</span>
+          <span className="ticker-item">FINAL FOUR Semifinal 06/06 - Leyma Coruña 92 – 81 Súper Agropal Palencia - CORUÑA PASA A LA FINAL</span>
+          <span className="ticker-item">FINAL FOUR Semifinal 06/06 - Movistar Estudiantes 79 – 71 Alimerka Oviedo - ESTUDIANTES PASA A LA FINAL</span>
+          <span className="ticker-item">FINAL FOUR Final 07/06 - Movistar Estudiantes 97 – 100 Leyma Coruña - ¡¡LEYMA CORUÑA CAMPEÓN!! ASCIENDE A LA ACB</span>
+          <span className="ticker-item">MVP Final Four - Paul Jorgensen (Leyma Coruña) - 26 puntos en la final con remontada épica</span>
+          <span className="ticker-item">FINAL FOUR Semifinal 06/06 - Leyma Coruña 92 – 81 Súper Agropal Palencia - CORUÑA PASA A LA FINAL</span>
+          <span className="ticker-item">FINAL FOUR Semifinal 06/06 - Movistar Estudiantes 79 – 71 Alimerka Oviedo - ESTUDIANTES PASA A LA FINAL</span>
+          <span className="ticker-item">FINAL FOUR Final 07/06 - Movistar Estudiantes 97 – 100 Leyma Coruña - ¡¡LEYMA CORUÑA CAMPEÓN!! ASCIENDE A LA ACB</span>
+          <span className="ticker-item">MVP Final Four - Paul Jorgensen (Leyma Coruña) - 26 puntos en la final con remontada épica</span>
         </div>
       </div>
 
@@ -245,7 +258,11 @@ export default function PrimeraFebDemo() {
                             {equipo.pos}
                           </div>
                         </td>
-                        <td>{equipo.nombre}</td>
+                        <td>
+                          <Link to={`/equipos/${equipo.equipoId}`} className="clasi-team-link">
+                            {equipo.nombre}
+                          </Link>
+                        </td>
                         <td>{equipo.pj}</td>
                         <td>{equipo.pg}</td>
                         <td>{equipo.pp}</td>
@@ -307,18 +324,45 @@ export default function PrimeraFebDemo() {
                 ))}
               </div>
               <div className="playoffs-proximas-rondas">
-                <div className="proxima-ronda">
-                  <div className="proxima-ronda-titulo">Semifinales</div>
-                  <div className="proxima-ronda-cruces">
-                    <div className="cruce-item">Movistar Estudiantes <span>vs</span>Alimerka Oviedo</div>
-                    <div className="cruce-item">Leyma Coruña <span>vs</span> Súper Agropal Palencia </div>
+                <div>
+                  <div className="playoffs-ronda-titulo" style={{ marginBottom: '12px' }}>Semifinales · 6 jun</div>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                    {SEMIFINALES_SERIES.map(serie => (
+                      <div key={serie.id} className="playoff-serie">
+                        <div className={`playoff-equipo${serie.gA > serie.gB ? ' ganando' : ''}`}>
+                          <div className={`team-shield ${serie.equipoA.clase}`} style={{ fontSize: '9px', width: '28px', height: '28px', flexShrink: 0 }}>{serie.equipoA.siglas}</div>
+                          <span className="playoff-equipo-nombre">{serie.equipoA.nombre}</span>
+                          <span className="playoff-seed">({serie.equipoA.seed}º)</span>
+                          <span className={`playoff-victorias${serie.gA > serie.gB ? ' lider' : ''}`}>{serie.gA}</span>
+                        </div>
+                        <div className={`playoff-equipo${serie.gB > serie.gA ? ' ganando' : ''}`}>
+                          <div className={`team-shield ${serie.equipoB.clase}`} style={{ fontSize: '9px', width: '28px', height: '28px', flexShrink: 0 }}>{serie.equipoB.siglas}</div>
+                          <span className="playoff-equipo-nombre">{serie.equipoB.nombre}</span>
+                          <span className="playoff-seed">({serie.equipoB.seed}º)</span>
+                          <span className={`playoff-victorias${serie.gB > serie.gA ? ' lider' : ''}`}>{serie.gB}</span>
+                        </div>
+                      </div>
+                    ))}
                   </div>
                 </div>
-                <div className="proxima-ronda">
-                  <div className="proxima-ronda-titulo">Final</div>
-                  <div className="proxima-ronda-cruces">
-                    <div className="cruce-item">Ganador SF1 <span>vs</span> Ganador SF2</div>
-                  </div>
+                <div>
+                  <div className="playoffs-ronda-titulo" style={{ marginBottom: '12px' }}>Final · 7 jun</div>
+                  <Link to="/partidos/final4-final-2026" style={{ textDecoration: 'none' }}>
+                    <div className="playoff-serie clasificado" style={{ cursor: 'pointer' }}>
+                      <div className="playoff-serie-badge">¡Campeón!</div>
+                      <div className="playoff-equipo">
+                        <div className="team-shield shield-est" style={{ fontSize: '9px', width: '28px', height: '28px', flexShrink: 0 }}>EST</div>
+                        <span className="playoff-equipo-nombre">Movistar Estudiantes</span>
+                        <span className="playoff-victorias">0</span>
+                      </div>
+                      <div className="playoff-equipo ganando">
+                        <div className="team-shield shield-cor" style={{ fontSize: '9px', width: '28px', height: '28px', flexShrink: 0 }}>COR</div>
+                        <span className="playoff-equipo-nombre">Leyma Coruña</span>
+                        <span className="playoff-victorias lider">1</span>
+                      </div>
+                      <div className="playoff-clasificado-label">🏆 Leyma Coruña asciende a la ACB</div>
+                    </div>
+                  </Link>
                 </div>
               </div>
             </div>

@@ -1,4 +1,5 @@
 import { useEffect, useState, useMemo } from 'react'
+import { Link } from 'react-router-dom'
 import { getClasificacion } from '../api/clasificacion'
 
 const SHIELD_MAP = {
@@ -40,6 +41,21 @@ const EXTRA = {
   'FC Cartagena':                 { pgL: 6,  ppL: 10, pgV: 2,  ppV: 14 },
   'Melilla Ciudad del Deporte':   { pgL: 5,  ppL: 11, pgV: 2,  ppV: 14 },
 }
+
+const SEMIFINALES_SERIES = [
+  {
+    id: 'sf1',
+    equipoA: { nombre: 'Movistar Estudiantes', siglas: 'EST', clase: 'shield-est', seed: 4 },
+    equipoB: { nombre: 'Alimerka Oviedo',      siglas: 'OVI', clase: 'shield-ovi', seed: 6 },
+    gA: 1, gB: 0, estado: 'clasificado', clasificado: 'Movistar Estudiantes',
+  },
+  {
+    id: 'sf2',
+    equipoA: { nombre: 'Leyma Coruña',           siglas: 'COR', clase: 'shield-cor', seed: 2 },
+    equipoB: { nombre: 'Súper Agropal Palencia', siglas: 'PAL', clase: 'shield-pal', seed: 3 },
+    gA: 1, gB: 0, estado: 'clasificado', clasificado: 'Leyma Coruña',
+  },
+]
 
 const PLAYOFFS_SERIES = [
   {
@@ -111,17 +127,15 @@ const HISTORIAL = [
   },
   {
     jornada: 'Final-Four Semifinal - 6 Jun',
-    esCurrent: true,
     resultados: [
-      { local: 'COR', vis: 'PAL', hora: '17:30' },
-      { local: 'EST', vis: 'OVI', hora: '20:15' }
+      { local: 'COR', vis: 'PAL', pL: 92, pV: 81, clasificado: 'COR' },
+      { local: 'EST', vis: 'OVI', pL: 79, pV: 71, clasificado: 'EST' }
     ],
   },
   {
     jornada: 'Final-Four Final - 7 Jun',
-    esCurrent: true,
     resultados: [
-      { local: 'GSF1', vis: 'GSF2', hora: '19:00' },
+      { local: 'EST', vis: 'COR', pL: 97, pV: 100, clasificado: 'COR', link: '/partidos/final4-final-2026' },
     ],
   }
 
@@ -213,7 +227,7 @@ export default function Clasificacion() {
         <div className="container clasi-hero-inner">
           <div className="clasi-hero-badge">Temporada 2025/26 - Liga Regular finalizada</div>
           <h1 className="clasi-hero-title">Clasificación <span>Primera FEB</span></h1>
-          <p className="clasi-hero-sub">17 equipos - 34 jornadas - Play-offs en curso - Cuartos de Final (J4) - 24/05/2026</p>
+          <p className="clasi-hero-sub">17 equipos - 34 jornadas - Play-offs finalizados - ¡Leyma Coruña asciende a la ACB! - 07/06/2026</p>
           <div className="clasi-vista-tabs">
             <button
               className={`clasi-vista-tab${vista === 'tabla' ? ' active' : ''}`}
@@ -272,8 +286,8 @@ export default function Clasificacion() {
                 </div>
                 <div className="highlight-info">
                   <div className="highlight-label">Última Actualización</div>
-                  <div className="highlight-value">J.32</div>
-                  <div className="highlight-team">04 de mayo de 2026</div>
+                  <div className="highlight-value">J.34</div>
+                  <div className="highlight-team">08 de mayo de 2026</div>
                 </div>
               </div>
             </div>
@@ -327,7 +341,7 @@ export default function Clasificacion() {
                         <div className={['pos-badge', eq.badgeVariant].filter(Boolean).join(' ')}>{eq.pos}</div>
                       </td>
                       <td>
-                        <div className="clasi-team-cell">
+                        <Link to={`/equipos/${eq.equipoId}`} className="clasi-team-cell clasi-team-link">
                           <div
                             className={`team-shield ${eq.shield}`}
                             style={{ fontSize: '8px', width: '28px', height: '28px', flexShrink: 0 }}
@@ -335,7 +349,7 @@ export default function Clasificacion() {
                             {eq.nombre.substring(0, 3).toUpperCase()}
                           </div>
                           <span className="clasi-team-name">{eq.nombre}</span>
-                        </div>
+                        </Link>
                       </td>
                       <td>{eq.pj}</td>
                       <td>{eq.pg}</td>
@@ -422,21 +436,26 @@ export default function Clasificacion() {
               <div className="bracket-ronda">
                 <div className="bracket-ronda-header">
                   <div className="bracket-ronda-titulo">Semifinales</div>
-                  <div className="bracket-ronda-sub">Al mejor de 5 partidos - Por definir</div>
+                  <div className="bracket-ronda-sub">Al mejor de 5 partidos - 6 jun 2026</div>
                 </div>
                 <div className="brackets-grid brackets-grid-2">
-                  {[
-                  { id: 'sf1', a: 'Movistar Estudiantes', b: 'Alimerika Oviedo', nota: 'EST (3-0) vs OVI (3-0)' },
-                    { id: 'sf2', a: 'Leyma Coruña',         b: 'Súper Agropal Palencia', nota: 'COR (3-1) vs PAL (3-2)' },
-                  ].map(sf => (
-                    <div key={sf.id} className="bracket-serie pendiente">
+                  {SEMIFINALES_SERIES.map(serie => (
+                    <div
+                      key={serie.id}
+                      className={`bracket-serie${serie.estado === 'clasificado' ? ' clasificado' : ' pendiente'}`}
+                    >
                       <div className="bracket-serie-badges">
-                        <span className="bracket-badge pendiente-badge">Pendiente</span>
+                        {serie.estado === 'clasificado'
+                          ? <span className="bracket-badge clasificado-badge">Clasificado</span>
+                          : <span className="bracket-badge en-curso-badge">En curso</span>
+                        }
                       </div>
-                      <div className="bracket-pendiente-equipo">{sf.a}</div>
+                      <BracketEquipo equipo={serie.equipoA} victorias={serie.gA} esLider={serie.gA > serie.gB} />
                       <div className="bracket-vs">vs</div>
-                      <div className="bracket-pendiente-equipo">{sf.b}</div>
-                      <div className="bracket-pendiente-nota">{sf.nota}</div>
+                      <BracketEquipo equipo={serie.equipoB} victorias={serie.gB} esLider={serie.gB > serie.gA} />
+                      {serie.clasificado && (
+                        <div className="bracket-clasificado-label">✓ {serie.clasificado} pasa a la final</div>
+                      )}
                     </div>
                   ))}
                 </div>
@@ -446,18 +465,21 @@ export default function Clasificacion() {
               <div className="bracket-ronda">
                 <div className="bracket-ronda-header">
                   <div className="bracket-ronda-titulo">Final</div>
-                  <div className="bracket-ronda-sub">Al mejor de 5 partidos - Por definir</div>
+                  <div className="bracket-ronda-sub">Al mejor de 5 partidos - 7 jun 2026</div>
                 </div>
                 <div className="brackets-grid brackets-grid-1">
-                  <div className="bracket-serie pendiente bracket-final">
-                    <div className="bracket-serie-badges">
-                      <span className="bracket-badge pendiente-badge">Pendiente</span>
+                  <Link to="/partidos/final4-final-2026" style={{ textDecoration: 'none' }}>
+                    <div className="bracket-serie clasificado bracket-final" style={{ cursor: 'pointer' }}>
+                      <div className="bracket-serie-badges">
+                        <span className="bracket-badge clasificado-badge">¡Campeón! · Ver ficha</span>
+                      </div>
+                      <BracketEquipo equipo={{ nombre: 'Movistar Estudiantes', siglas: 'EST', clase: 'shield-est', seed: 4 }} victorias={0} esLider={false} />
+                      <div className="bracket-vs">vs</div>
+                      <BracketEquipo equipo={{ nombre: 'Leyma Coruña', siglas: 'COR', clase: 'shield-cor', seed: 2 }} victorias={1} esLider={true} />
+                      <div className="bracket-clasificado-label">✓ Leyma Coruña · MVP: Paul Jorgensen</div>
+                      <div className="bracket-premio">🏆 ¡Leyma Coruña asciende a la Liga ACB!</div>
                     </div>
-                    <div className="bracket-pendiente-equipo">Ganador Semifinal 1</div>
-                    <div className="bracket-vs">vs</div>
-                    <div className="bracket-pendiente-equipo">Ganador Semifinal 2</div>
-                    <div className="bracket-premio">🏆 El ganador asciende a la Liga ACB</div>
-                  </div>
+                  </Link>
                 </div>
               </div>
             </div>
@@ -469,21 +491,24 @@ export default function Clasificacion() {
                 {HISTORIAL.map((j, i) => (
                   <div key={i} className={`historial-col${j.esCurrent ? ' current' : ''}`}>
                     <div className="historial-col-label">{j.jornada}</div>
-                    {j.resultados.map((r, ri) => (
-                      <div
-                        key={ri}
-                        className={`historial-partido${r.clasificado ? ' clasificado' : ''}${r.hora ? ' proximo' : ''}`}
-                      >
-                        {r.hora && <span className="historial-hora">{r.hora}</span>}
-                        <span className="historial-equipo">{r.local}</span>
-                        {r.pL != null
-                          ? <span className="historial-score">{r.pL}–{r.pV}</span>
-                          : <span className="historial-score historial-score-vs">vs</span>
-                        }
-                        <span className="historial-equipo">{r.vis}</span>
-                        {r.clasificado && <span className="historial-clasificado">✓</span>}
-                      </div>
-                    ))}
+                    {j.resultados.map((r, ri) => {
+                      const cls = `historial-partido${r.clasificado ? ' clasificado' : ''}${r.hora ? ' proximo' : ''}${r.link ? ' historial-partido-link' : ''}`
+                      const inner = (
+                        <>
+                          {r.hora && <span className="historial-hora">{r.hora}</span>}
+                          <span className="historial-equipo">{r.local}</span>
+                          {r.pL != null
+                            ? <span className="historial-score">{r.pL}–{r.pV}</span>
+                            : <span className="historial-score historial-score-vs">vs</span>
+                          }
+                          <span className="historial-equipo">{r.vis}</span>
+                          {r.clasificado && <span className="historial-clasificado">✓</span>}
+                        </>
+                      )
+                      return r.link
+                        ? <Link key={ri} to={r.link} className={cls}>{inner}</Link>
+                        : <div key={ri} className={cls}>{inner}</div>
+                    })}
                   </div>
                 ))}
               </div>

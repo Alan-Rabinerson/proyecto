@@ -91,8 +91,61 @@
     @apply bg-white overflow-x-hidden min-h-screen text-feb-dark;
   }
 
+  /* Scrollbar de la página: fino y sutil */
+  html::-webkit-scrollbar {
+    width: 6px;
+  }
+  html::-webkit-scrollbar-track {
+    background: #f0f0f0;
+  }
+  html::-webkit-scrollbar-thumb {
+    background: #bbb;
+    border-radius: 3px;
+  }
+  html::-webkit-scrollbar-thumb:hover {
+    background: #999;
+  }
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: #bbb #f0f0f0;
+  }
+
+  /* Contenedor del iframe con su propio scroll */
+  .iframe-container {
+    height: 90vh;
+    overflow-y: auto;
+    border-radius: 4px;
+  }
+
+  /* Scrollbar del iframe: más intenso y con color */
+  .iframe-container::-webkit-scrollbar {
+    width: 12px;
+  }
+  .iframe-container::-webkit-scrollbar-track {
+    background: #1a1a2e;
+    border-radius: 6px;
+  }
+  .iframe-container::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #e8c547 0%, #c9a227 100%);
+    border-radius: 6px;
+    border: 2px solid #1a1a2e;
+  }
+  .iframe-container::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #f5d76e 0%, #e8c547 100%);
+  }
+  .iframe-container::-webkit-scrollbar-thumb:active {
+    background: #c9a227;
+  }
+  .iframe-container {
+    scrollbar-width: auto;
+    scrollbar-color: #e8c547 #1a1a2e;
+  }
+
   iframe {
-    @apply border-0 w-[100%] h-[90vh];
+    @apply border-0 w-[100%];
+    height: 120vh;
+    min-height: 700px;
+    display: block;
   }
 
   #root {
@@ -708,6 +761,10 @@
   .shield-mel {
     background: linear-gradient(135deg, #0a2a2a, #051515);
     color: #50c0a0;
+  }
+  .shield-tbd {
+    background: linear-gradient(135deg, #2a2a2a, #181818);
+    color: rgba(255, 255, 255, 0.35);
   }
   .shield-pmr {
     background: linear-gradient(135deg, #2a1a0a, #150d05);
@@ -1360,6 +1417,13 @@
   .clasi-team-cell {
     @apply flex items-center gap-2.5;
   }
+  .clasi-team-link {
+    @apply no-underline transition-colors duration-150;
+    color: inherit;
+  }
+  .clasi-team-link:hover .clasi-team-name {
+    color: var(--feb-orange);
+  }
   .clasi-team-name {
     font-family: var(--font-title);
     @apply text-[14px] font-semibold;
@@ -1844,6 +1908,138 @@
   .equipo-web-btn.disabled {
     color: rgba(0, 0, 0, 0.25);
     pointer-events: none;
+  }
+
+  /* — Detalle Equipo — */
+  .equipo-page-hero {
+    @apply relative py-16 overflow-hidden;
+  }
+  .equipo-page-hero-glow {
+    @apply absolute inset-0 pointer-events-none;
+  }
+  .equipo-page-hero-inner {
+    @apply relative z-2;
+  }
+  .equipo-page-back {
+    font-family: var(--font-title);
+    @apply inline-flex items-center gap-1.5 no-underline text-[11px] font-semibold tracking-[.1em] uppercase mb-8 transition-colors duration-200;
+    color: rgba(255, 255, 255, 0.35);
+  }
+  .equipo-page-back:hover {
+    color: #ffffff;
+  }
+  .equipo-page-hero-body {
+    @apply flex items-center gap-6;
+  }
+  .equipo-page-shield {
+    @apply w-24 h-24 rounded-full flex items-center justify-center shrink-0 text-xl font-bold tracking-[.02em];
+    font-family: var(--font-title);
+    border: 3px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+  }
+  .equipo-page-title {
+    font-family: var(--font-title);
+    @apply font-bold uppercase tracking-tight leading-none mb-2;
+    font-size: clamp(26px, 4vw, 40px);
+    color: #ffffff;
+  }
+  .equipo-page-location {
+    @apply flex items-center gap-1.5 text-[14px] mb-3;
+    color: rgba(255, 255, 255, 0.48);
+  }
+  .equipo-page-tipo-badge {
+    font-family: var(--font-title);
+    @apply inline-flex items-center text-[10px] font-semibold tracking-[.12em] uppercase px-3 py-1 rounded-sm border;
+  }
+
+  .equipo-page-stats-bar {
+    @apply py-5;
+  }
+  .equipo-page-stats-inner {
+    @apply grid;
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .equipo-page-stat {
+    @apply text-center px-4 flex flex-col items-center;
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  .equipo-page-stat:last-child {
+    border-right: none;
+  }
+  .equipo-page-stat-num {
+    font-family: var(--font-title);
+    @apply text-[28px] font-bold leading-none text-white;
+  }
+  .equipo-page-stat-label {
+    font-family: var(--font-title);
+    @apply text-[10px] font-semibold tracking-[.12em] uppercase mt-1;
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  .equipo-page-section {
+    background: var(--feb-bg);
+    @apply py-12;
+  }
+  .equipo-page-grid {
+    @apply grid gap-5;
+    grid-template-columns: 3fr 2fr;
+  }
+  .equipo-page-card {
+    @apply bg-white rounded-[12px] overflow-hidden mb-5;
+    border: 1px solid var(--feb-border);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+  }
+  .equipo-page-card:last-child {
+    @apply mb-0;
+  }
+  .equipo-page-card-title {
+    font-family: var(--font-title);
+    @apply text-[10px] font-semibold tracking-[.14em] uppercase px-5 py-3.5;
+    border-bottom: 1px solid var(--feb-border);
+    color: var(--feb-mid);
+  }
+  .equipo-page-forma {
+    @apply flex items-center gap-2.5 px-5 py-4;
+  }
+  .equipo-forma-dot {
+    @apply w-10 h-10 rounded-full flex items-center justify-center text-xs font-bold;
+    font-family: var(--font-title);
+  }
+  .equipo-forma-dot--w {
+    background: rgba(34, 160, 107, 0.12);
+    color: #22a06b;
+    border: 1.5px solid rgba(34, 160, 107, 0.3);
+  }
+  .equipo-forma-dot--l {
+    background: rgba(201, 64, 64, 0.09);
+    color: #c94040;
+    border: 1.5px solid rgba(201, 64, 64, 0.25);
+  }
+  .equipo-page-stat-rows {
+    @apply flex flex-col;
+  }
+  .equipo-page-stat-row {
+    @apply flex items-center justify-between px-5 py-3 text-sm;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+  }
+  .equipo-page-stat-row:last-child {
+    border-bottom: none;
+  }
+  .equipo-page-stat-row-label {
+    color: rgba(0, 0, 0, 0.48);
+  }
+  .equipo-page-stat-row-value {
+    font-family: var(--font-title);
+    @apply font-semibold text-[13px];
+    color: var(--feb-dark);
+  }
+  .equipo-page-web-link {
+    @apply text-[13px] font-medium flex-1 min-w-0 truncate transition-colors duration-200 no-underline;
+    color: var(--feb-orange);
+  }
+  .equipo-page-web-link:hover {
+    color: var(--feb-orange-dark);
+    text-decoration: underline;
   }
 
   /* — Menú móvil — */

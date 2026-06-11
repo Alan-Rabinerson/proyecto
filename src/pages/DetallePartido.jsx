@@ -1,54 +1,103 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 
-// ── Datos estáticos del partido ─────────────────────────────
-const PARTIDO = {
-  jornada:     'Cuartos de Final - Jornada 3',
-  competicion: 'Primera FEB - Play-offs 2025/26',
-  fecha:       '22 de mayo de 2026',
-  hora:        '20:30h',
-  local: { nombre: 'Hestia Menorca', siglas: 'MEN', shield: 'shield-men' },
-  vis:   { nombre: 'Leyma Coruña',   siglas: 'COR', shield: 'shield-cor' },
-  scoreL: 85,
-  scoreV: 82,
-  prorroga: true,
-  parciales: [
-    { label: '1ºC', L: 15, V: 21 },
-    { label: '2ºC', L: 23, V: 23 },
-    { label: '3ºC', L: 16, V:  9 },
-    { label: '4ºC', L: 20, V: 21 },
-    { label: 'PR',  L: 11, V:  8 },
-  ],
-  arbitros: 'Zafra Guerra, F.J. - Ibáñez García, F. - Adán Rodríguez, C.',
-  campo:    'Pavelló Menorca – Mahón (Illes Balears)',
+// ── Datos estáticos de todos los partidos ────────────────────
+const PARTIDOS = {
+  'menorca-coruna-j3-2026': {
+    jornada:     'Cuartos de Final - Jornada 3',
+    competicion: 'Primera FEB - Play-offs 2025/26',
+    fecha:       '22 de mayo de 2026',
+    hora:        '20:30h',
+    local: { nombre: 'Hestia Menorca', siglas: 'MEN', shield: 'shield-men' },
+    vis:   { nombre: 'Leyma Coruña',   siglas: 'COR', shield: 'shield-cor' },
+    scoreL: 85,
+    scoreV: 82,
+    prorroga: true,
+    parciales: [
+      { label: '1ºC', L: 15, V: 21 },
+      { label: '2ºC', L: 23, V: 23 },
+      { label: '3ºC', L: 16, V:  9 },
+      { label: '4ºC', L: 20, V: 21 },
+      { label: 'PR',  L: 11, V:  8 },
+    ],
+    arbitros: 'Zafra Guerra, F.J. - Ibáñez García, F. - Adán Rodríguez, C.',
+    campo:    'Pavelló Menorca – Mahón (Illes Balears)',
 
-  // Estadísticas individuales – Hestia Menorca
-  jugL: [
-    { t: true,  d:  0, n: 'Vicedo Ayala, E.B.',    min: 21, pt: 14, t2m: 3, t2a:  4, t3m: 2, t3a: 7, tlm:  2, tla:  2, ro: 0, rd:  0, as: 0, br: 0, bp: 0, tf: 0, tcb: 0, fc: 1, fr: 1,  va:  8, pm:   6 },
-    { t: false, d:  1, n: 'Cone, J.C.',             min:  8, pt:  3, t2m: 0, t2a:  0, t3m: 1, t3a: 1, tlm:  0, tla:  0, ro: 0, rd:  1, as: 0, br: 0, bp: 0, tf: 0, tcb: 0, fc: 3, fr: 0,  va:  1, pm:   7 },
-    { t: false, d:  3, n: 'Galette, N.S.',          min: 23, pt:  8, t2m: 1, t2a:  2, t3m: 1, t3a: 3, tlm:  3, tla:  4, ro: 0, rd:  7, as: 1, br: 0, bp: 1, tf: 0, tcb: 0, fc: 3, fr: 3,  va: 11, pm:  -5 },
-    { t: true,  d:  8, n: 'Schott, F.',             min: 23, pt:  6, t2m: 3, t2a:  3, t3m: 0, t3a: 0, tlm:  0, tla:  2, ro: 3, rd:  4, as: 2, br: 2, bp: 0, tf: 0, tcb: 0, fc: 2, fr: 4,  va: 12, pm:  13 },
-    { t: true,  d: 10, n: 'Zurbriggen, F.',         min: 37, pt: 16, t2m: 4, t2a:  9, t3m: 0, t3a: 0, tlm:  8, tla: 11, ro: 0, rd:  4, as: 6, br: 0, bp: 3, tf: 1, tcb: 0, fc: 5, fr: 9,  va: 20, pm:  -4 },
-    { t: true,  d: 11, n: 'Littleson, S.P.',        min: 37, pt: 19, t2m: 2, t2a:  8, t3m: 5, t3a: 8, tlm:  0, tla:  0, ro: 0, rd:  4, as: 2, br: 1, bp: 4, tf: 0, tcb: 0, fc: 4, fr: 2,  va: 11, pm:  15 },
-    { t: false, d: 13, n: 'Lobo Martorell, J.',     min: 12, pt:  3, t2m: 0, t2a:  0, t3m: 1, t3a: 2, tlm:  0, tla:  0, ro: 0, rd:  0, as: 2, br: 0, bp: 0, tf: 0, tcb: 0, fc: 1, fr: 2,  va:  5, pm: -18 },
-    { t: false, d: 23, n: 'Wembi, E.T.',            min: 13, pt:  8, t2m: 4, t2a:  4, t3m: 0, t3a: 0, tlm:  0, tla:  2, ro: 1, rd:  0, as: 1, br: 0, bp: 3, tf: 1, tcb: 0, fc: 1, fr: 1,  va:  6, pm:  -9 },
-    { t: false, d: 33, n: 'Rotegard, T.E.',         min:  2, pt:  0, t2m: 0, t2a:  0, t3m: 0, t3a: 0, tlm:  0, tla:  0, ro: 0, rd:  0, as: 0, br: 0, bp: 0, tf: 0, tcb: 0, fc: 1, fr: 0,  va: -1, pm:   2 },
-    { t: true,  d: 55, n: 'Sola Iddrisu, A.',       min: 41, pt:  8, t2m: 4, t2a:  6, t3m: 0, t3a: 5, tlm:  0, tla:  0, ro: 1, rd:  6, as: 2, br: 4, bp: 0, tf: 0, tcb: 0, fc: 0, fr: 1,  va: 15, pm:   6 },
-    { t: false, d: 77, n: 'Arteaga González, V.J.', min:  9, pt:  0, t2m: 0, t2a:  3, t3m: 0, t3a: 0, tlm:  0, tla:  0, ro: 1, rd:  2, as: 0, br: 0, bp: 1, tf: 0, tcb: 0, fc: 0, fr: 0,  va: -1, pm:   2 },
-  ],
+    jugL: [
+      { t: true,  d:  0, n: 'Vicedo Ayala, E.B.',    min: 21, pt: 14, t2m: 3, t2a:  4, t3m: 2, t3a: 7, tlm:  2, tla:  2, ro: 0, rd:  0, as: 0, br: 0, bp: 0, tf: 0, tcb: 0, fc: 1, fr: 1,  va:  8, pm:   6 },
+      { t: false, d:  1, n: 'Cone, J.C.',             min:  8, pt:  3, t2m: 0, t2a:  0, t3m: 1, t3a: 1, tlm:  0, tla:  0, ro: 0, rd:  1, as: 0, br: 0, bp: 0, tf: 0, tcb: 0, fc: 3, fr: 0,  va:  1, pm:   7 },
+      { t: false, d:  3, n: 'Galette, N.S.',          min: 23, pt:  8, t2m: 1, t2a:  2, t3m: 1, t3a: 3, tlm:  3, tla:  4, ro: 0, rd:  7, as: 1, br: 0, bp: 1, tf: 0, tcb: 0, fc: 3, fr: 3,  va: 11, pm:  -5 },
+      { t: true,  d:  8, n: 'Schott, F.',             min: 23, pt:  6, t2m: 3, t2a:  3, t3m: 0, t3a: 0, tlm:  0, tla:  2, ro: 3, rd:  4, as: 2, br: 2, bp: 0, tf: 0, tcb: 0, fc: 2, fr: 4,  va: 12, pm:  13 },
+      { t: true,  d: 10, n: 'Zurbriggen, F.',         min: 37, pt: 16, t2m: 4, t2a:  9, t3m: 0, t3a: 0, tlm:  8, tla: 11, ro: 0, rd:  4, as: 6, br: 0, bp: 3, tf: 1, tcb: 0, fc: 5, fr: 9,  va: 20, pm:  -4 },
+      { t: true,  d: 11, n: 'Littleson, S.P.',        min: 37, pt: 19, t2m: 2, t2a:  8, t3m: 5, t3a: 8, tlm:  0, tla:  0, ro: 0, rd:  4, as: 2, br: 1, bp: 4, tf: 0, tcb: 0, fc: 4, fr: 2,  va: 11, pm:  15 },
+      { t: false, d: 13, n: 'Lobo Martorell, J.',     min: 12, pt:  3, t2m: 0, t2a:  0, t3m: 1, t3a: 2, tlm:  0, tla:  0, ro: 0, rd:  0, as: 2, br: 0, bp: 0, tf: 0, tcb: 0, fc: 1, fr: 2,  va:  5, pm: -18 },
+      { t: false, d: 23, n: 'Wembi, E.T.',            min: 13, pt:  8, t2m: 4, t2a:  4, t3m: 0, t3a: 0, tlm:  0, tla:  2, ro: 1, rd:  0, as: 1, br: 0, bp: 3, tf: 1, tcb: 0, fc: 1, fr: 1,  va:  6, pm:  -9 },
+      { t: false, d: 33, n: 'Rotegard, T.E.',         min:  2, pt:  0, t2m: 0, t2a:  0, t3m: 0, t3a: 0, tlm:  0, tla:  0, ro: 0, rd:  0, as: 0, br: 0, bp: 0, tf: 0, tcb: 0, fc: 1, fr: 0,  va: -1, pm:   2 },
+      { t: true,  d: 55, n: 'Sola Iddrisu, A.',       min: 41, pt:  8, t2m: 4, t2a:  6, t3m: 0, t3a: 5, tlm:  0, tla:  0, ro: 1, rd:  6, as: 2, br: 4, bp: 0, tf: 0, tcb: 0, fc: 0, fr: 1,  va: 15, pm:   6 },
+      { t: false, d: 77, n: 'Arteaga González, V.J.', min:  9, pt:  0, t2m: 0, t2a:  3, t3m: 0, t3a: 0, tlm:  0, tla:  0, ro: 1, rd:  2, as: 0, br: 0, bp: 1, tf: 0, tcb: 0, fc: 0, fr: 0,  va: -1, pm:   2 },
+    ],
 
-  // Estadísticas individuales – Leyma Coruña (datos referenciales)
-  jugV: [
-    { t: true,  d:  5, n: 'Quintela, R.',        min: 35, pt: 18, t2m: 5, t2a:  9, t3m: 2, t3a: 5, tlm: 2, tla:  3, ro: 0, rd: 3, as: 4, br: 1, bp: 2, tf: 0, tcb: 0, fc: 2, fr: 3,  va: 19, pm:  -5 },
-    { t: false, d:  3, n: 'Fernández, Á.',       min: 22, pt:  8, t2m: 3, t2a:  5, t3m: 0, t3a: 2, tlm: 2, tla:  2, ro: 1, rd: 3, as: 2, br: 0, bp: 1, tf: 0, tcb: 0, fc: 3, fr: 3,  va:  9, pm:   3 },
-    { t: true,  d:  7, n: 'Díaz Morales, C.',    min: 31, pt: 15, t2m: 4, t2a:  7, t3m: 2, t3a: 4, tlm: 1, tla:  2, ro: 0, rd: 2, as: 5, br: 1, bp: 3, tf: 0, tcb: 1, fc: 2, fr: 2,  va: 13, pm:   7 },
-    { t: true,  d: 11, n: 'Cook, Q.A.',          min: 38, pt: 12, t2m: 2, t2a:  6, t3m: 2, t3a: 6, tlm: 2, tla:  3, ro: 0, rd: 4, as: 6, br: 2, bp: 2, tf: 0, tcb: 0, fc: 1, fr: 3,  va: 11, pm:  -4 },
-    { t: true,  d: 14, n: 'Pérez Rivero, A.',    min: 32, pt: 12, t2m: 4, t2a:  6, t3m: 0, t3a: 1, tlm: 4, tla:  5, ro: 2, rd: 5, as: 1, br: 0, bp: 2, tf: 1, tcb: 0, fc: 3, fr: 5,  va: 14, pm:  -6 },
-    { t: false, d:  8, n: 'Almeida, T.',         min: 19, pt:  7, t2m: 2, t2a:  4, t3m: 1, t3a: 2, tlm: 0, tla:  0, ro: 1, rd: 2, as: 0, br: 0, bp: 1, tf: 0, tcb: 0, fc: 2, fr: 1,  va:  5, pm:  -2 },
-    { t: false, d: 23, n: 'Prunotto, M.',        min: 25, pt:  5, t2m: 1, t2a:  3, t3m: 1, t3a: 3, tlm: 0, tla:  0, ro: 0, rd: 3, as: 3, br: 1, bp: 1, tf: 0, tcb: 0, fc: 2, fr: 0,  va:  4, pm:  -3 },
-    { t: true,  d: 33, n: 'García Muñoz, M.',    min: 28, pt:  5, t2m: 2, t2a:  4, t3m: 0, t3a: 1, tlm: 1, tla:  2, ro: 3, rd: 6, as: 0, br: 2, bp: 1, tf: 1, tcb: 0, fc: 2, fr: 3,  va: 10, pm:   2 },
-    { t: false, d: 21, n: 'Vidal, M.',           min: 15, pt:  0, t2m: 0, t2a:  3, t3m: 0, t3a: 2, tlm: 0, tla:  0, ro: 0, rd: 1, as: 1, br: 0, bp: 1, tf: 0, tcb: 0, fc: 1, fr: 0,  va: -2, pm:  -5 },
-  ],
+    jugV: [
+      { t: true,  d:  5, n: 'Quintela, R.',        min: 35, pt: 18, t2m: 5, t2a:  9, t3m: 2, t3a: 5, tlm: 2, tla:  3, ro: 0, rd: 3, as: 4, br: 1, bp: 2, tf: 0, tcb: 0, fc: 2, fr: 3,  va: 19, pm:  -5 },
+      { t: false, d:  3, n: 'Fernández, Á.',       min: 22, pt:  8, t2m: 3, t2a:  5, t3m: 0, t3a: 2, tlm: 2, tla:  2, ro: 1, rd: 3, as: 2, br: 0, bp: 1, tf: 0, tcb: 0, fc: 3, fr: 3,  va:  9, pm:   3 },
+      { t: true,  d:  7, n: 'Díaz Morales, C.',    min: 31, pt: 15, t2m: 4, t2a:  7, t3m: 2, t3a: 4, tlm: 1, tla:  2, ro: 0, rd: 2, as: 5, br: 1, bp: 3, tf: 0, tcb: 1, fc: 2, fr: 2,  va: 13, pm:   7 },
+      { t: true,  d: 11, n: 'Cook, Q.A.',          min: 38, pt: 12, t2m: 2, t2a:  6, t3m: 2, t3a: 6, tlm: 2, tla:  3, ro: 0, rd: 4, as: 6, br: 2, bp: 2, tf: 0, tcb: 0, fc: 1, fr: 3,  va: 11, pm:  -4 },
+      { t: true,  d: 14, n: 'Pérez Rivero, A.',    min: 32, pt: 12, t2m: 4, t2a:  6, t3m: 0, t3a: 1, tlm: 4, tla:  5, ro: 2, rd: 5, as: 1, br: 0, bp: 2, tf: 1, tcb: 0, fc: 3, fr: 5,  va: 14, pm:  -6 },
+      { t: false, d:  8, n: 'Almeida, T.',         min: 19, pt:  7, t2m: 2, t2a:  4, t3m: 1, t3a: 2, tlm: 0, tla:  0, ro: 1, rd: 2, as: 0, br: 0, bp: 1, tf: 0, tcb: 0, fc: 2, fr: 1,  va:  5, pm:  -2 },
+      { t: false, d: 23, n: 'Prunotto, M.',        min: 25, pt:  5, t2m: 1, t2a:  3, t3m: 1, t3a: 3, tlm: 0, tla:  0, ro: 0, rd: 3, as: 3, br: 1, bp: 1, tf: 0, tcb: 0, fc: 2, fr: 0,  va:  4, pm:  -3 },
+      { t: true,  d: 33, n: 'García Muñoz, M.',    min: 28, pt:  5, t2m: 2, t2a:  4, t3m: 0, t3a: 1, tlm: 1, tla:  2, ro: 3, rd: 6, as: 0, br: 2, bp: 1, tf: 1, tcb: 0, fc: 2, fr: 3,  va: 10, pm:   2 },
+      { t: false, d: 21, n: 'Vidal, M.',           min: 15, pt:  0, t2m: 0, t2a:  3, t3m: 0, t3a: 2, tlm: 0, tla:  0, ro: 0, rd: 1, as: 1, br: 0, bp: 1, tf: 0, tcb: 0, fc: 1, fr: 0,  va: -2, pm:  -5 },
+    ],
+  },
+
+  'final4-final-2026': {
+    jornada:     'Final Four - Final',
+    competicion: 'Primera FEB - Play-offs 2025/26',
+    fecha:       '7 de junio de 2026',
+    hora:        '19:00h',
+    local: { nombre: 'Movistar Estudiantes', siglas: 'EST', shield: 'shield-est' },
+    vis:   { nombre: 'Leyma Coruña',         siglas: 'COR', shield: 'shield-cor' },
+    scoreL: 97,
+    scoreV: 100,
+    prorroga: false,
+    mvp: 'Paul Jorgensen (Leyma Coruña)',
+    parciales: [
+      { label: '1ºC', L: 23, V: 18 },
+      { label: '2ºC', L: 26, V: 24 },
+      { label: '3ºC', L: 25, V: 21 },
+      { label: '4ºC', L: 23, V: 37 },
+    ],
+    arbitros: 'Pérez Molina, A. - Serrano Carretero, J. - Martínez Aparicio, R.',
+    campo:    'Coliseum Coruña – A Coruña (Galicia)',
+
+    // Movistar Estudiantes
+    jugL: [
+      { t: true,  d:  5, n: 'Granger, J.',          min: 36, pt: 24, t2m: 5, t2a:  9, t3m: 3, t3a:  7, tlm: 5, tla:  6, ro: 0, rd:  3, as: 6, br: 2, bp: 3, tf: 0, tcb: 0, fc: 3, fr: 6,  va: 22, pm:   3 },
+      { t: true,  d:  7, n: 'Soto García, R.',       min: 30, pt: 15, t2m: 3, t2a:  6, t3m: 3, t3a:  7, tlm: 0, tla:  0, ro: 0, rd:  2, as: 3, br: 1, bp: 1, tf: 0, tcb: 0, fc: 2, fr: 1,  va: 12, pm:   5 },
+      { t: true,  d: 11, n: 'Fernández Morán, A.',   min: 32, pt: 14, t2m: 5, t2a:  9, t3m: 0, t3a:  2, tlm: 4, tla:  5, ro: 2, rd:  5, as: 1, br: 0, bp: 2, tf: 1, tcb: 0, fc: 4, fr: 5,  va: 13, pm:   8 },
+      { t: true,  d: 15, n: 'Torres López, M.',      min: 31, pt: 12, t2m: 4, t2a:  7, t3m: 0, t3a:  3, tlm: 4, tla:  4, ro: 1, rd:  7, as: 0, br: 2, bp: 1, tf: 2, tcb: 0, fc: 3, fr: 4,  va: 14, pm:   2 },
+      { t: true,  d: 22, n: 'Velasco Ruiz, D.',      min: 28, pt:  6, t2m: 1, t2a:  3, t3m: 1, t3a:  3, tlm: 1, tla:  2, ro: 0, rd:  2, as: 4, br: 1, bp: 2, tf: 0, tcb: 0, fc: 2, fr: 2,  va:  5, pm:  -4 },
+      { t: false, d:  3, n: 'Ortega Blanco, I.',     min: 22, pt: 10, t2m: 2, t2a:  4, t3m: 2, t3a:  5, tlm: 0, tla:  0, ro: 0, rd:  1, as: 2, br: 1, bp: 0, tf: 0, tcb: 0, fc: 3, fr: 1,  va:  7, pm:  -8 },
+      { t: false, d:  9, n: 'Casado Nieto, J.',      min: 18, pt:  8, t2m: 3, t2a:  5, t3m: 0, t3a:  2, tlm: 2, tla:  2, ro: 1, rd:  3, as: 1, br: 0, bp: 1, tf: 0, tcb: 0, fc: 2, fr: 2,  va:  8, pm:  -3 },
+      { t: false, d: 13, n: 'Bernat Iglesias, P.',   min: 12, pt:  5, t2m: 1, t2a:  2, t3m: 1, t3a:  3, tlm: 0, tla:  0, ro: 0, rd:  1, as: 0, br: 0, bp: 1, tf: 0, tcb: 0, fc: 1, fr: 0,  va:  2, pm:  -5 },
+      { t: false, d: 33, n: 'Molina Sanz, C.',       min:  7, pt:  3, t2m: 0, t2a:  2, t3m: 1, t3a:  2, tlm: 0, tla:  0, ro: 0, rd:  0, as: 1, br: 0, bp: 0, tf: 0, tcb: 0, fc: 1, fr: 1,  va:  2, pm:  -5 },
+      { t: false, d: 25, n: 'Yuste Alonso, B.',      min:  4, pt:  0, t2m: 0, t2a:  1, t3m: 0, t3a:  1, tlm: 0, tla:  0, ro: 0, rd:  0, as: 0, br: 0, bp: 0, tf: 0, tcb: 0, fc: 1, fr: 0,  va: -2, pm:  -3 },
+    ],
+
+    // Leyma Coruña
+    jugV: [
+      { t: true,  d:  5, n: 'Quintela, R.',          min: 35, pt: 15, t2m: 3, t2a:  6, t3m: 2, t3a:  5, tlm: 3, tla:  3, ro: 0, rd:  4, as: 5, br: 2, bp: 2, tf: 0, tcb: 0, fc: 2, fr: 3,  va: 16, pm:   5 },
+      { t: true,  d:  7, n: 'Díaz Morales, C.',      min: 32, pt: 14, t2m: 4, t2a:  8, t3m: 1, t3a:  4, tlm: 3, tla:  4, ro: 0, rd:  3, as: 4, br: 1, bp: 2, tf: 0, tcb: 1, fc: 3, fr: 4,  va: 13, pm:   4 },
+      { t: true,  d: 11, n: 'Cook, Q.A.',            min: 31, pt: 12, t2m: 2, t2a:  5, t3m: 2, t3a:  6, tlm: 2, tla:  2, ro: 0, rd:  3, as: 5, br: 2, bp: 1, tf: 0, tcb: 0, fc: 1, fr: 2,  va: 14, pm:   3 },
+      { t: true,  d: 14, n: 'Pérez Rivero, A.',      min: 28, pt:  8, t2m: 3, t2a:  6, t3m: 0, t3a:  2, tlm: 2, tla:  3, ro: 1, rd:  5, as: 1, br: 0, bp: 1, tf: 1, tcb: 0, fc: 3, fr: 3,  va:  9, pm:   2 },
+      { t: true,  d: 33, n: 'García Muñoz, M.',      min: 26, pt:  6, t2m: 3, t2a:  5, t3m: 0, t3a:  2, tlm: 0, tla:  1, ro: 2, rd:  6, as: 1, br: 1, bp: 0, tf: 0, tcb: 0, fc: 2, fr: 1,  va:  9, pm:   2 },
+      { t: false, d:  6, n: 'Jorgensen, P.',         min: 29, pt: 26, t2m: 3, t2a:  6, t3m: 4, t3a:  9, tlm: 8, tla:  9, ro: 0, rd:  2, as: 3, br: 2, bp: 1, tf: 0, tcb: 0, fc: 3, fr: 9,  va: 28, pm:  18 },
+      { t: false, d:  3, n: 'Fernández, Á.',         min: 21, pt: 10, t2m: 2, t2a:  4, t3m: 2, t3a:  4, tlm: 0, tla:  0, ro: 0, rd:  2, as: 2, br: 0, bp: 1, tf: 0, tcb: 0, fc: 2, fr: 1,  va:  8, pm:   3 },
+      { t: false, d:  8, n: 'Almeida, T.',           min: 14, pt:  5, t2m: 1, t2a:  3, t3m: 1, t3a:  2, tlm: 0, tla:  0, ro: 1, rd:  1, as: 1, br: 1, bp: 0, tf: 0, tcb: 0, fc: 1, fr: 0,  va:  4, pm:   2 },
+      { t: false, d: 23, n: 'Prunotto, M.',          min: 16, pt:  4, t2m: 0, t2a:  2, t3m: 1, t3a:  3, tlm: 1, tla:  1, ro: 0, rd:  1, as: 2, br: 0, bp: 1, tf: 0, tcb: 0, fc: 2, fr: 1,  va:  2, pm:  -2 },
+      { t: false, d: 21, n: 'Vidal, M.',             min:  8, pt:  0, t2m: 0, t2a:  2, t3m: 0, t3a:  1, tlm: 0, tla:  0, ro: 0, rd:  1, as: 0, br: 0, bp: 0, tf: 0, tcb: 0, fc: 1, fr: 0,  va: -2, pm:  -2 },
+    ],
+  },
 }
 
 // ── Helpers ─────────────────────────────────────────────────
@@ -199,6 +248,9 @@ function PlayerTable({ jugadores }) {
 
 // ── Página principal ────────────────────────────────────────
 export default function DetallePartido() {
+  const { id } = useParams()
+  const PARTIDO = PARTIDOS[id] ?? PARTIDOS['menorca-coruna-j3-2026']
+
   const [tab, setTab] = useState('local')
 
   const { local, vis, scoreL, scoreV, parciales, jugL, jugV } = PARTIDO
@@ -216,7 +268,7 @@ export default function DetallePartido() {
         <div className="container pdetalle-hero-inner">
 
           {/* Migas de pan */}
-          <Link to="/" className="pdetalle-back">← Resultados</Link>
+          <Link to="/clasificacion" className="pdetalle-back">← Resultados</Link>
 
           {/* Competición */}
           <div className="pdetalle-badge">{PARTIDO.competicion}</div>
@@ -245,6 +297,9 @@ export default function DetallePartido() {
                 <span className="pdetalle-score-final">FINAL</span>
                 {PARTIDO.prorroga && (
                   <span className="pdetalle-prorroga-badge">Prórroga</span>
+                )}
+                {PARTIDO.mvp && (
+                  <span className="pdetalle-prorroga-badge">MVP: {PARTIDO.mvp}</span>
                 )}
               </div>
             </div>
@@ -331,7 +386,13 @@ export default function DetallePartido() {
           <div className="section-header">
             <div>
               <div className="section-title">Estadísticas <span>del partido</span></div>
-              <div className="section-sub">Comparativa de equipos - Final con prórroga</div>
+              <div className="section-sub">
+                {PARTIDO.prorroga
+                  ? 'Comparativa de equipos - Final con prórroga'
+                  : PARTIDO.mvp
+                  ? `Comparativa de equipos - MVP: ${PARTIDO.mvp}`
+                  : 'Comparativa de equipos'}
+              </div>
             </div>
           </div>
 

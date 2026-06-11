@@ -142,3 +142,13 @@ export function getEquipos() {
     setTimeout(() => resolve([..._db]), 600)
   })
 }
+
+export function getEquipo(id) {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      const eq = _db.find(e => e.id === id)
+      if (eq) resolve({ ...eq })
+      else reject(new Error('Equipo no encontrado'))
+    }, 300)
+  })
+}
